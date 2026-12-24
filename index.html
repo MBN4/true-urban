@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northgable software house</title>
+<meta name="claude:search" content="A multi-page website for a software house, with home, services, work, case study, studio and contact pages. A 3D lakeside house stands behind every page: it builds itself as you scroll, separates into floors to explain each service, and lights up as you choose what to build. Cinematic, architectural agency or studio portfolio site.">
+<meta name="description" content="Northgable designs, builds and looks after web platforms, mobile apps and AI systems.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1a33">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-sky="dusk">
+<a class="skip" href="#home" id="skip">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="screen"><rect width="300" height="630" rx="42"/></clipPath></svg>
+<canvas id="house" aria-hidden="true"></canvas>
+
+<header id="top"><div class="bar">
+  <a class="logo" href="#home"><svg viewBox="0 0 32 28" fill="currentColor" aria-hidden="true"><path d="M4 0h16v5H4zM0 7.5h32v6H8v0H0zM4 16h18v5H4zM0 23.5h26V28H0z"/></svg>Northgable</a>
+  <nav class="main" id="nav" aria-label="Main"><a href="#services">Services</a><a href="#work">Work</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="#contact">Plan a project</a>
+  <button class="menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</div></header>
+
+<main id="main" tabindex="-1" style="outline:0">
+
+<div data-page="home" data-title="Northgable software house">
+  <section class="open hero"><div>
+    <h1>Software built to be lived in</h1>
+    <p class="lead late">Northgable is a software house. We design, build and look after the platforms, apps and AI systems that companies depend on every working day.</p>
+    <div class="row late"><a class="btn" href="#contact">Plan a project</a><a class="btn line" href="#work">See our work</a></div>
+  </div></section>
+
+  <section class="panel"><div class="wrap intro">
+    <div><h2>Five floors, one team</h2>
+      <p class="lead">Good software is like a good building. What people see rests on what they don't. We cover every level, so nothing falls between suppliers.</p>
+      <a class="btn line" href="#services">Tour the services</a></div>
+    <ul class="storeys" id="storeys"></ul>
+  </div></section>
+
+  <section class="open" id="build">
+    <article class="step"><div><p class="n">Step 1</p><h2>Survey the ground</h2><p>We sit with the people who will use the software, read the systems it has to connect to, and find out what could sink the project before anyone writes code.</p></div></article>
+    <article class="step"><div><p class="n">Step 2</p><h2>Draw it first</h2><p>You get a clickable prototype, an architecture you can question, and a fixed scope with a price. Moving a wall costs nothing at this stage.</p></div></article>
+    <article class="step"><div><p class="n">Step 3</p><h2>Build floor by floor</h2><p>Every two weeks you get working software on a private link. You see progress in the product itself, and you can change direction between floors.</p></div></article>
+    <article class="step"><div><p class="n">Step 4</p><h2>Turn the lights on</h2><p>We move your data, train your team and launch in stages. Then we stay: monitoring, fixing and improving for as long as the software is in use.</p></div></article>
+  </section>
+
+  <section class="panel"><div class="wrap">
+    <div class="head"><h2>Recent work</h2><div class="arrows"><button id="prev" aria-label="Previous project"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11H3M10 4l-7 7 7 7"/></svg></button><button id="next" aria-label="Next project"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 11h17M12 4l7 7-7 7"/></svg></button></div></div>
+    <ul class="reel" id="reel" tabindex="0" aria-label="Projects"></ul>
+    <p class="note">These four are sample projects, drawn to show how your own work will look.</p>
+  </div></section>
+
+  <section class="open window"><div><h2>Have something that needs building?</h2><a class="btn" href="#contact">Plan a project</a></div></section>
+</div>
+
+<div data-page="services" data-title="Services at Northgable" hidden>
+  <section class="open hero"><div>
+    <h1>Every level of your software</h1>
+    <p class="lead late">Take one floor or the whole house. Scroll down and we'll take it apart for you, from the roof to the foundations.</p>
+  </div></section>
+  <section class="open" id="floors"></section>
+  <section class="panel"><div class="wrap">
+    <h2>Three ways to work with us</h2>
+    <ul class="three">
+      <li><h3>Fixed build</h3><p>A defined product with an agreed scope, price and launch date. We carry the risk of the estimate.</p><p>Best for a new product or a replacement system</p></li>
+      <li><h3>Joined team</h3><p>Our engineers and designers work inside your team, in your tools and your meetings, month by month.</p><p>Best for a roadmap that is bigger than your headcount</p></li>
+      <li><h3>Care plan</h3><p>We take over software that already exists, ours or someone else's, and keep it secure, fast and improving.</p><p>Best for a system nobody wants to touch</p></li>
+    </ul>
+    <div class="stack"><h2>What we build with</h2><dl>
+      <dt>Web</dt><dd>TypeScript, React, Next.js, Vue</dd><dt>Mobile</dt><dd>Swift, Kotlin, React Native, Flutter</dd><dt>Services</dt><dd>Node.js, Go, Python, .NET</dd><dt>Data and AI</dt><dd>PostgreSQL, Snowflake, PyTorch, hosted language models</dd><dt>Platforms</dt><dd>AWS, Azure, Google Cloud, Kubernetes, Terraform</dd></dl></div>
+    <div class="stack"><h2>Before you ask</h2><div>
+      <details open><summary>Who owns the code?</summary><p>You do, from the first commit. It lives in your repository, and you can take it to another team at any point.</p></details>
+      <details><summary>Can you work with our existing system?</summary><p>Yes. Most projects start with software that is already running. We replace it in sections, so the business never has to stop for a rebuild.</p></details>
+      <details><summary>What does a project cost?</summary><p>It depends on the floors you need. Use the project planner to tell us which, and we'll reply with a range before we ask for a meeting.</p></details>
+      <details><summary>How do you handle AI and our private data?</summary><p>We agree what a model may see before we build. Your data stays in your cloud account, and every AI feature has a test set and a way for a person to overrule it.</p></details>
+    </div></div>
+  </div></section>
+  <section class="open window"><div><h2>Which floor do you need first?</h2><a class="btn" href="#contact">Plan a project</a></div></section>
+</div>
+
+<div data-page="work" data-title="Work by Northgable" hidden>
+  <section class="open hero"><div>
+    <h1>Places people work, cook, travel and heal</h1>
+    <p class="lead late">Four products, each built for the room it is used in.</p>
+  </div></section>
+  <section id="bands"></section>
+  <section class="open window"><div><h2>Yours could be next door</h2><a class="btn" href="#contact">Plan a project</a></div></section>
+</div>
+
+<div data-page="case" hidden></div>
+
+<div data-page="studio" data-title="The Northgable studio" hidden>
+  <section class="open hero"><div>
+    <h1>Small enough to know your name</h1>
+    <p class="lead late">Designers, engineers and data people who sit at the same table and see a project through from the first sketch to its tenth birthday.</p>
+  </div></section>
+  <section class="panel"><div class="wrap">
+    <p class="big">We called ourselves a software house and took the second word seriously. A house has to be planned before it is built, it has to suit the people inside it, and somebody has to fix the roof.</p>
+    <div class="pairs">
+      <div><h3>The people you meet do the work</h3><p>Nobody sells you a senior team and sends a junior one. Whoever is in the first meeting is on the project.</p></div>
+      <div><h3>Bad news travels first</h3><p>If something will be late or cost more, you hear it the day we know, along with what we suggest doing about it.</p></div>
+      <div><h3>Plain drawings, plain words</h3><p>You can read every plan we write without a glossary. If you can't question it, you can't approve it.</p></div>
+      <div><h3>Built for the next owner</h3><p>Tests, documentation and tidy code are part of the price. Another team should be able to move in without calling us.</p></div>
+    </div>
+  </div></section>
+  <section class="panel crew"><div class="wrap">
+    <h2>Who is on your project, and when</h2><p class="lead">A typical build. The team changes shape as the work does, and the project lead never changes.</p>
+    <div class="gantt" id="gantt"></div><div class="key"><span>Full time</span><span>Part time</span></div>
+  </div></section>
+  <section class="open window"><div><h2>Come and see how we work</h2><a class="btn" href="#contact">Plan a project</a></div></section>
+</div>
+
+<div data-page="contact" data-title="Plan a project with Northgable" hidden>
+  <section class="open brief">
+    <form id="form" novalidate>
+      <h1>Light up what you need</h1>
+      <p class="lead">Pick the floors and the house shows you what you're building.</p>
+      <fieldset><legend>What do you need?</legend><div class="chips" id="needs"></div></fieldset>
+      <fieldset><legend>Where are you now?</legend><div class="chips" id="stage"></div></fieldset>
+      <fieldset><legend>When should it be live?</legend><div class="chips" id="when"></div></fieldset>
+      <div class="two"><div class="fld"><label class="f" for="name">Your name</label><input type="text" id="name" autocomplete="name"></div><div class="fld"><label class="f" for="email">Work email</label><input type="email" id="email" autocomplete="email"></div></div>
+      <div class="fld"><label class="f" for="about">What should the software do?</label><textarea id="about"></textarea></div>
+      <button class="btn" type="submit">Write my brief</button>
+      <p class="err" id="err" role="alert"></p>
+      <div id="result" hidden><h2 style="font-size:1.8rem" id="ready" tabindex="-1">Your brief is ready</h2><p style="margin-top:8px">Send it to hello@northgable.example and we'll reply with a price range.</p><div class="out" id="out"></div><div class="row"><button class="btn" type="button" id="copy">Copy brief</button><a class="btn line" id="mail" href="mailto:hello@northgable.example">Open in email</a></div></div>
+    </form>
+    <div class="houseside"><p id="status" aria-live="polite"></p></div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="cols">
+    <div><h3>Northgable</h3><p style="max-width:24em">A software house for companies that plan to be here in ten years.</p></div>
+    <div><h3>Pages</h3><ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#studio">Studio</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h3>Projects</h3><ul id="footwork"></ul></div>
+    <div><h3>Talk to us</h3><ul><li><a href="mailto:hello@northgable.example">hello@northgable.example</a></li><li><a href="tel:+15550100142">+1 555 010 0142</a></li></ul></div>
+  </div>
+  <p class="mega" aria-hidden="true">Northgable</p>
+</footer>
+
+<script src="js/three.min.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+<!-- Keeps half-typed form answers when a hosted copy of the page updates -->
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
