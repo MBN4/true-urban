@@ -14,11 +14,11 @@ Until an ID is set, the form shows visitors their details to copy or email inste
 
 - `js/config.js`: Formspree ID and contact email
 - `index.html`: page text, contact details in the footer
-- `js/content.js`: the four sample projects
+- `js/content.js`: the featured projects and the list of more projects
 - `img/`: project pictures. Upright ones are 4:5, wide ones end in `-w` and are 8:5
 - `js/app.js`: services, loader, page routing, scroll effects and form
 - `css/site.css`: colours and type (top of file)
 
-The email, phone number and projects are placeholders.
+The email and phone number are placeholders.
 
 Mona Sans (SIL Open Font License) is included locally.

@@ -7,24 +7,25 @@
   const P = window.Projects, SITE = window.SITE;
   const AR = '<svg class="ar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg>';
   const MARK = '<svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M0 0h32v7H0z"/><path d="M12.5 7h7v13h-7z"/><path d="M0 11h7v14h18V11h7v21H0z"/></svg>';
-  const COL = { blue: '#1f1fe8', coral: '#ff6b45', ink: '#0b0b24' };
+  const COL = { deep: '#0c4137', em: '#06d6a0', polar: '#e6fbf6' };
 
   const SERVICES = [
-    { name: 'Product design', img: 'fen-1', c: '#b9d06a', t: '#0b0b24', text: 'We watch how people work today, sketch what could be better, and test clickable prototypes until using them feels obvious.', list: ['User research', 'Prototypes', 'Interface design', 'Design systems'] },
-    { name: 'Web and mobile apps', img: 'roast', c: '#ff6b45', t: '#0b0b24', text: 'Fast web platforms and native mobile apps. Accessible, tested on real devices, and built so new features stay cheap to add.', list: ['Web platforms', 'iPhone and Android', 'Online stores', 'Internal tools'] },
-    { name: 'AI and automation', img: 'chat', c: '#ffd24a', t: '#0b0b24', text: 'Assistants, document reading and forecasting, used where they save real hours. Every answer shows its source, and a person can overrule it.', list: ['Assistants', 'Document processing', 'Workflow automation', 'Forecasting'] },
-    { name: 'Data and integrations', img: 'stack', c: '#0a0a3c', t: '#ffffff', text: 'We connect the systems you already run, clean up what is in them, and give everyone the same numbers.', list: ['APIs', 'Data platforms', 'Dashboards', 'Migrations'] },
-    { name: 'Cloud and support', img: 'code', c: '#1f1fe8', t: '#ffffff', text: 'Infrastructure that grows with you and releases that take minutes. We monitor it, patch it, and pick up when something breaks.', list: ['Cloud architecture', 'Release automation', 'Monitoring', 'Security updates'] }
+    { name: 'Product design', img: 'svc-design', c: '#06d6a0', t: '#03110e', text: 'We watch how people work today, sketch what could be better, and test clickable prototypes until using them feels obvious.', list: ['User research', 'Prototypes', 'Interface design', 'Design systems'] },
+    { name: 'Web and mobile apps', img: 'svc-web', c: '#0c4137', t: '#ffffff', text: 'Fast web platforms and native mobile apps. Accessible, tested on real devices, and built so new features stay cheap to add.', list: ['Web platforms', 'iPhone and Android', 'Online stores', 'Internal tools'] },
+    { name: 'AI and automation', img: 'chat', c: '#9af0d8', t: '#03110e', text: 'Assistants, document reading and forecasting, used where they save real hours. Every answer shows its source, and a person can overrule it.', list: ['Assistants', 'Document processing', 'Workflow automation', 'Forecasting'] },
+    { name: 'Data and integrations', img: 'stack', c: '#03130f', t: '#ffffff', text: 'We connect the systems you already run, clean up what is in them, and give everyone the same numbers.', list: ['APIs', 'Data platforms', 'Dashboards', 'Migrations'] },
+    { name: 'Cloud and support', img: 'code', c: '#08795c', t: '#ffffff', text: 'Infrastructure that grows with you and releases that take minutes. We monitor it, patch it, and pick up when something breaks.', list: ['Cloud architecture', 'Release automation', 'Monitoring', 'Security updates'] }
   ];
-  const BADGE = ['#b9d06a', '#ff6b45', '#ffd24a', '#b9bdff', '#5fe3b5'];
+  const BADGE = ['#e6fbf6', '#06d6a0', '#9af0d8', '#ffffff', '#5cc9ab'];
 
   /* ---------- repeated markup ---------- */
   const tint = p => `style="--c:${p.c};--t:${p.t}"`, img = (n, alt = '') => `<img src="img/${n}.webp" alt="${alt}" loading="lazy" decoding="async" draggable="false">`;
   const chips = l => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  $('#rows').innerHTML = SERVICES.map((s, i) => `<a href="#services" data-i="${i}"><h3>${s.name}</h3>${chips(s.list)}${AR}</a>`).join('');
+  $('#rows').innerHTML = SERVICES.map(s => `<a href="#services" data-img="${s.img}"><h3>${s.name}</h3>${chips(s.list)}${AR}</a>`).join('');
+  $('#more').innerHTML = window.MoreProjects.map(m => `<a href="https://github.com/MBN4/${m.repo}" target="_blank" rel="noopener" data-img="${m.img || ''}"><h3>${m.name}</h3><p>${m.line}</p>${AR}</a>`).join('');
   $('#cards').innerHTML = SERVICES.map(s => `<section class="sheet svc" ${tint(s)}><div><h2 data-split>${s.name}</h2><div><p>${s.text}</p>${chips(s.list)}</div></div>${img(s.img)}</section>`).join('');
   $('#folders').innerHTML = P.map(p => `<a class="folder" href="#case-${p.id}" data-cur="Open" ${tint(p)}><div class="in3"><div class="back"></div>${img(p.img + '-1')}${img(p.img + '-2')}${img(p.img + '-w')}<div class="front"><h3>${p.name}</h3><div><p>${p.kind}</p>${AR}</div></div></div></a>`).join('');
-  $('#wall').innerHTML = P.map(p => `<a href="#case-${p.id}" data-cur="Open" ${tint(p)}><div class="pic" data-drift>${img(p.img + '-w', p.words)}</div><div class="cap"><h2>${p.name}</h2><p>${p.line}</p></div></a>`).join('');
+  $('#wall').innerHTML = P.map(p => `<a href="#case-${p.id}" data-cur="Open" ${tint(p)}><div class="pic" data-drift>${img(p.img + '-w', p.name + ' on a laptop and a phone')}</div><div class="cap"><h2>${p.name}</h2><p>${p.line}</p></div></a>`).join('');
   $('#footwork').innerHTML = P.map(p => `<li><a href="#case-${p.id}">${p.name}</a></li>`).join('');
   $('#gantt').innerHTML = '<div class="phases"><b></b><div class="t"><span>Research</span><span>Prototype</span><span>Build</span><span>Support</span></div></div>' + [
     ['Project lead', [[1, 5, 1]]], ['Product designer', [[1, 3, 1], [3, 4, 0]]], ['Lead engineer', [[1, 2, 0], [2, 4, 1], [4, 5, 0]]], ['Engineers', [[3, 4, 1], [4, 5, 0]]], ['Quality engineer', [[2, 3, 0], [3, 4, 1], [4, 5, 0]]]
@@ -36,12 +37,13 @@
   $('#when').innerHTML = ['Within 3 months', '3 to 6 months', '6 to 12 months', 'No fixed date'].map((v, i) => chip('radio', 'when', v, i, i === 1)).join('');
   $$('[data-fill]').forEach(p => p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<i${w === '/' ? ' class="cut"' : ''}>${w}</i>`).join(' '));
 
+  const GH = 'https://github.com/MBN4/', out = 'target="_blank" rel="noopener"';
   const casePage = p => {
     const n = P[(P.indexOf(p) + 1) % P.length];
-    return `<section class="sheet casehero" ${tint(p)}><div class="top"><h1 data-split>${p.name}</h1><p class="late">${p.line}</p></div><img src="img/${p.img}-w.webp" alt="${p.words}"></section>
-      <section class="sheet paper"><div class="casetext"><div><section><h2 data-split>The problem</h2><p>${p.why}</p></section><section><h2 data-split>What we built</h2><p>${p.what}</p></section><section><h2 data-split>How it went in</h2><p>${p.how}</p></section></div>
-      <dl><dt>Product</dt><dd>${p.kind}</dd><dt>Team</dt><dd>${p.team}</dd><dt>Built with</dt><dd>${p.stack}</dd><dt>Launched</dt><dd>${p.year}</dd></dl></div>
-      <div class="pairpics" ${tint(p)}><div class="pic" data-drift>${img(p.img + '-1')}</div><div class="pic" data-drift>${img(p.img + '-2')}</div></div><p class="note">Sample project, shown to demonstrate the case study layout.</p></section>
+    return `<section class="sheet casehero" ${tint(p)}><div class="top"><h1 data-split>${p.name}</h1><p class="late">${p.line}</p></div><img src="img/${p.img}-w.webp" alt="${p.name} on a laptop and a phone"></section>
+      <section class="sheet paper"><div class="casetext"><div><section><h2 data-split>What it is</h2><p>${p.lede}</p></section><section><h2 data-split>What it does</h2><ul class="ticks">${p.does.map(d => `<li>${d}</li>`).join('')}</ul></section><section><h2 data-split>How it is built</h2>${p.built.map(([a, b]) => `<h3>${a}</h3><p>${b}</p>`).join('')}</section></div>
+      <dl><dt>Product</dt><dd>${p.kind}</dd><dt>Built with</dt><dd>${p.stack}</dd><dt>Year</dt><dd>${p.year}</dd><div class="row"><a class="btn" href="${GH + p.repo}" ${out}><span>See the code</span><i>${AR}</i></a>${p.site ? `<a class="plain" href="${p.site}" ${out}>Visit the site</a>` : ''}</div></dl></div>
+      <div class="pairpics" ${tint(p)}><div class="pic" data-drift>${img(p.img + '-1')}</div><div class="pic" data-drift>${img(p.img + '-2')}</div></div></section>
       <a class="sheet nextup" href="#case-${n.id}" data-cur="Next" ${tint(n)}><p>Next project</p><h2 data-split>${n.name}</h2></a>`;
   };
   function split(h) {
@@ -78,13 +80,13 @@
 
   /* a field of dots that swells around the pointer */
   function field(c) {
-    const x = c.getContext('2d'); let px = innerWidth * .72, py = innerHeight * .4, on = 0;
+    const x = c.getContext('2d'); let px = innerWidth * .72, py = innerHeight * .4, on = 0; const dark = !!c.closest('.ink');
     return { el: c, draw(r, dt, t) {
       fit(c); const d = dpr(), W = c.clientWidth, H = c.clientHeight, g = 24, R = 190; x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H);
       const tx = mx.seen ? mx.x : W * (.5 + .36 * Math.cos(t * .35)), ty = mx.seen ? mx.y - r.top : H * (.5 + .34 * Math.sin(t * .5)), k = calm ? 1 : 1 - Math.exp(-dt * 5); px = mix(px, tx, k); py = mix(py, ty, k); on = mix(on, 1, k);
-      x.fillStyle = '#c9cce6'; x.beginPath(); const big = [];
+      x.fillStyle = dark ? '#ffffff21' : '#a9d8ca'; x.beginPath(); const big = [];
       for (let a = g / 2; a < W; a += g) for (let b = g / 2; b < H; b += g) { const q = Math.hypot(a - px, b - py); if (q < R) big.push(a, b, 1 - q / R); else x.rect(a - 1, b - 1, 2, 2); }
-      x.fill(); x.fillStyle = mouse ? COL.blue : '#b9bdff'; x.beginPath();
+      x.fill(); x.fillStyle = dark ? (mouse ? COL.em : '#06d6a066') : mouse ? COL.deep : '#9fd8c8'; x.beginPath();
       for (let i = 0; i < big.length; i += 3) { const s = big[i + 2] ** 1.5 * on, a = Math.atan2(big[i + 1] - py, big[i] - px), z = 1 + s * 6.5, X = big[i] + Math.cos(a) * s * 9, Y = big[i + 1] + Math.sin(a) * s * 9; x.moveTo(X + z, Y); x.arc(X, Y, z, 0, 7); }
       x.fill();
     } };
@@ -93,7 +95,7 @@
   /* words that type themselves, with a teammate's cursor holding the end */
   function typer(el) {
     const words = el.dataset.type.split('|'), flag = !!el.closest('.hero');
-    el.innerHTML = `<b style="font-weight:inherit"></b>${flag ? '<span class="flag"><svg viewBox="0 0 26 28"><path d="M3 2l20 9-9 4-5 10z" fill="#ff6b45"/></svg><b>Engineer</b></span>' : ''}`;
+    el.innerHTML = `<b style="font-weight:inherit"></b>${flag ? '<span class="flag"><svg viewBox="0 0 26 28"><path d="M3 2l20 9-9 4-5 10z" fill="#e6fbf6"/></svg><b>Engineer</b></span>' : ''}`;
     const out = el.firstChild, who = flag && $('.flag b', el), names = ['Engineer', 'Designer', 'You', 'Data lead', 'Designer']; let w = 0, n = 0, dir = 1, hold = .5;
     if (calm) { out.textContent = words[0]; return null; }
     out.textContent = '\u200b';
@@ -105,7 +107,7 @@
 
   /* carousel: cards sit on the inside of a drum and fan out of a single stack */
   function arc(el) {
-    const set = ['night-1', 'tide-1', 'fen-1', 'chat', 'hal-1', 'roast', 'fen-2', 'tide-2', 'code', 'night-2', 'hal-2', 'stack'];
+    const set = ['clip-1', 'sultan-1', 'helix-2', 'skins-1', 'chat', 'circle-1', 'madina-1', 'clip-2', 'code', 'circle-2', 'sultan-2', 'stack'];
     const link = n => { const p = P.find(p => n.startsWith(p.img + '-')); return p ? [`#case-${p.id}`, `${p.name}, ${p.kind}`] : ['#services', 'Our services']; };
     el.innerHTML = set.map(n => { const [h, a] = link(n); return `<a href="${h}" aria-label="${a}" draggable="false"><img src="img/${n}.webp" alt="" draggable="false"></a>`; }).join('');
     el.dataset.cur = 'Drag'; const cards = [...el.children], N = cards.length; let pos = 0, v = 0, open = 0, held = false, moved = 0, sx = 0, w = 0;
@@ -128,16 +130,16 @@
   function fill(el) { const w = [...el.children]; return { el, draw(r) { const p = calm ? 1 : clamp((innerHeight * .86 - r.top) / (r.height + innerHeight * .34)) * (w.length + 5); w.forEach((x, i) => x.style.setProperty('--o', clamp((p - i) / 4).toFixed(2))); } }; }
 
   /* the picture that follows the pointer over the services list, flipping between rows */
-  function peek() {
-    const rows = $$('#rows a'), box = $('#peek'), inner = box.firstElementChild; let x = 0, y = 0, flip = 0, live = -1;
+  function peek(list) {
+    const rows = $$('a', list), box = document.createElement('div'); box.className = 'peek' + (list.id === 'more' ? ' wide' : ''); box.setAttribute('aria-hidden', 'true'); box.innerHTML = '<div></div>'; list.after(box); const inner = box.firstElementChild; let x = 0, y = 0, flip = 0, live = -1;
     const hit = (i, from) => { if (i === live) return; const down = i > live; rows.forEach((r, k) => { if (k !== i && r.classList.contains('hit')) { r.style.setProperty('--from', down ? 1 : -1); r.classList.remove('hit'); } });
       if (i >= 0) { const r = rows[i]; r.style.setProperty('--from', from); void r.offsetWidth; r.classList.add('hit');
         if (live < 0) { inner.innerHTML = ''; flip = 0; inner.style.transition = 'none'; inner.style.transform = ''; void inner.offsetWidth; inner.style.transition = ''; x = mx.x; y = mx.y; } else flip += down ? -180 : 180;
-        const im = new Image(); im.src = `img/${SERVICES[i].img}.webp`; im.alt = ''; im.style.transform = `rotateX(${-flip}deg)`; inner.append(im); while (inner.children.length > 2) inner.firstChild.remove(); inner.style.transform = `rotateX(${flip}deg)`; }
+        const im = new Image(); if (r.dataset.img) im.src = `img/${r.dataset.img}.webp`; else im.style.visibility = 'hidden'; im.alt = ''; im.style.transform = `rotateX(${-flip}deg)`; inner.append(im); while (inner.children.length > 2) inner.firstChild.remove(); inner.style.transform = `rotateX(${flip}deg)`; }
       live = i; box.classList.toggle('on', i >= 0 && mouse); };
     rows.forEach((r, i) => { r.addEventListener('focus', () => r.matches(':focus-visible') && hit(i, 1)); r.addEventListener('blur', () => hit(-1)); });
-    return { el: $('#rows'), draw(r, dt) {
-      if (mouse) { let i = -1, from = 1; if (mx.seen) { const el = document.elementFromPoint(mx.x, mx.y), a = el && el.closest('#rows a'); if (a) { i = rows.indexOf(a); const q = a.getBoundingClientRect(); from = mx.y > q.top + q.height / 2 ? 1 : -1; } } if (!rows.includes(document.activeElement) || i >= 0) hit(i, from); }
+    return { el: list, draw(r, dt) {
+      if (mouse) { let i = -1, from = 1; if (mx.seen) { const el = document.elementFromPoint(mx.x, mx.y), a = el && el.closest('.rows a'); if (a && list.contains(a)) { i = rows.indexOf(a); const q = a.getBoundingClientRect(); from = mx.y > q.top + q.height / 2 ? 1 : -1; } } if (!rows.includes(document.activeElement) || i >= 0) hit(i, from); }
       else { const m = innerHeight * .55; hit(rows.findIndex(a => { const q = a.getBoundingClientRect(); return q.top < m && q.bottom > m; }), 1); }
       const k = 1 - Math.exp(-dt * 9), ox = x; x = mix(x, clamp(mx.x + 60, 160, innerWidth - 160), k); y = mix(y, mx.y, k); box.style.transform = `translate(${x}px,${y}px) rotate(${clamp((x - ox) * .5, -9, 9)}deg)`;
     } };
@@ -207,7 +209,7 @@
       const W = c.clientWidth, H = c.clientHeight; if (!W) return; fit(c); if (key !== W + 'x' + H) { key = W + 'x' + H; build(W, H); } const d = dpr(); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H);
       const px = mx.seen ? mx.x - r.left : W * (.5 + .42 * Math.sin(t * .45)), py = mx.seen ? mx.y - r.top : H * .6, R = Math.max(60, W * .075), hot = new Path2D(), cool = new Path2D(), k = Math.min(dt, .033);
       for (const p of pts) { const dx = p.x + p.ox - px, dy = p.y + p.oy - py, q = Math.hypot(dx, dy) || 1; if (!calm) { if (q < R) { const f = (1 - q / R) * 5200 * k; p.vx += dx / q * f; p.vy += dy / q * f; } p.vx += -p.ox * 90 * k; p.vy += -p.oy * 90 * k; const z = Math.exp(-k * 9); p.vx *= z; p.vy *= z; p.ox += p.vx * k; p.oy += p.vy * k; } const o = Math.abs(p.ox) + Math.abs(p.oy) > 3 ? hot : cool, X = p.x + p.ox, Y = p.y + p.oy; o.moveTo(X + p.s, Y); o.arc(X, Y, p.s, 0, 7); }
-      x.fillStyle = '#fff'; x.fill(cool); x.fillStyle = COL.coral; x.fill(hot);
+      const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#e6fbf6'); gr.addColorStop(1, '#06d6a0'); x.fillStyle = gr; x.fill(cool); x.fillStyle = '#1b7f66'; x.fill(hot);
     } };
   }
 
@@ -218,7 +220,7 @@
   function measure() { sheets.forEach(s => s.style.top = Math.min(0, innerHeight - s.offsetHeight) + 'px'); foot.classList.toggle('tall', foot.offsetHeight > innerHeight + 2); }
   function mount(el) {
     $$('[data-split]', el).forEach(split); sheets = $$('.sheet', el).filter(s => !s.parentElement.closest('.sheet'));
-    FX = [].concat($$('.field', el).map(e => once(e, field)), $$('[data-type]', el).map(e => once(e, typer)), $$('#arc', el).map(e => once(e, arc)), $$('[data-fill]', el).map(e => once(e, fill)), $$('#rows', el).map(e => once(e, peek)), $$('.folder', el).map(e => once(e, folder)), $$('.route', el).map(e => once(e, rope)), $$('.rope.still', el).map(e => once(e, ropeStill)), $$('[data-hang]', el).map(e => once(e, pass)), $$('[data-close]', el).map(e => once(e, closing)), $$('[data-drift]', el).map(e => once(e, drift)), [footFx]).filter(Boolean);
+    FX = [].concat($$('.field', el).map(e => once(e, field)), $$('[data-type]', el).map(e => once(e, typer)), $$('#arc', el).map(e => once(e, arc)), $$('[data-fill]', el).map(e => once(e, fill)), $$('.rows', el).map(e => once(e, peek)), $$('.folder', el).map(e => once(e, folder)), $$('.route', el).map(e => once(e, rope)), $$('.rope.still', el).map(e => once(e, ropeStill)), $$('[data-hang]', el).map(e => once(e, pass)), $$('[data-close]', el).map(e => once(e, closing)), $$('[data-drift]', el).map(e => once(e, drift)), [footFx]).filter(Boolean);
     waitFor = $$('[data-split],[data-in],.hero h1', el); waitFor.forEach(e => e.classList.remove('in')); measure(); FX.forEach(f => f.reset && f.reset());
   }
   let clock = 0;
@@ -295,7 +297,7 @@
   (async function start() {
     const t0 = performance.now(); let done = 0; const jobs = [], pic = n => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = `img/${n}.webp`; });
     const track = p => jobs.push(Promise.race([p, wait(6000)]).catch(() => {}).then(() => meter(++done / jobs.length)));
-    if (document.fonts) track(document.fonts.load('520 20px "Mona Sans"')); ['night-1', 'tide-1', 'fen-1', 'chat', 'hal-1', 'roast'].forEach(n => track(pic(n))); if (!calm) track(wait(700));
+    if (document.fonts) track(document.fonts.load('520 20px "Mona Sans"')); ['clip-1', 'sultan-1', 'helix-2', 'skins-1', 'circle-2', 'sultan-2', 'stack'].forEach(n => track(pic(n))); if (!calm) track(wait(700));
     await Promise.all(jobs); const least = 1500 - (performance.now() - t0); if (!calm && least > 0) await wait(least);
     ready = true; show(route, true); uncover();
     if (calm) { frame(0); setTimeout(frame, 60, 0); addEventListener('scroll', () => frame(0), { passive: true }); return; }
