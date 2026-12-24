@@ -30,7 +30,7 @@
   $('#gantt').innerHTML = '<div class="phases"><b></b><div class="t"><span>Research</span><span>Prototype</span><span>Build</span><span>Support</span></div></div>' + [
     ['Project lead', [[1, 5, 1]]], ['Product designer', [[1, 3, 1], [3, 4, 0]]], ['Lead engineer', [[1, 2, 0], [2, 4, 1], [4, 5, 0]]], ['Engineers', [[3, 4, 1], [4, 5, 0]]], ['Quality engineer', [[2, 3, 0], [3, 4, 1], [4, 5, 0]]]
   ].map(([n, b], r) => `<div><b>${n}</b><div class="t">${b.map(([a, z, f]) => `<i class="${f ? 'full' : ''}" style="grid-column:${a}/${z};grid-row:1;--i:${a + r}"></i>`).join('')}</div></div>`).join('');
-  $$('[data-close]').forEach(s => s.innerHTML = `<div class="pin"><p class="name" aria-hidden="true"><b>True</b><b>Urban</b></p><div class="grow">${MARK}<div><h2 aria-label="Got something to build? Start with an idea"><span aria-hidden="true">Start with</span><span class="swing" aria-hidden="true" data-swing="an idea|a sketch|a deadline|old software"></span></h2><a class="btn" href="#contact"><span>Start a project</span><i>${AR}</i></a></div></div></div>`);
+  $$('[data-close]').forEach(s => s.innerHTML = `<div class="pin"><p class="name" aria-hidden="true"><b>True</b><b>Urban</b></p><div class="grow">${MARK}<div><h2>Start with<br>an idea</h2><a class="btn" href="#contact"><span>Start a project</span><i>${AR}</i></a></div></div></div>`);
   const chip = (type, name, v, i, on) => `<label><input type="${type}" name="${name}" id="${name}-${i}" value="${v}"${on ? ' checked' : ''}><span>${v}</span></label>`;
   $('#needs').innerHTML = SERVICES.map((f, i) => chip('checkbox', 'need', f.name, i, i < 2)).join('');
   $('#stage').innerHTML = ['Just an idea', 'Designs exist', 'Replacing a system', 'Improving a live product'].map((v, i) => chip('radio', 'stage', v, i, !i)).join('');
@@ -92,20 +92,43 @@
     } };
   }
 
-  /* words on a pendulum: each swings away, changes at the top of the arc, then swings back and settles */
-  function pendulum(el) {
-    const words = el.dataset.swing.split('|'), flag = !!el.closest('.hero');
-    el.innerHTML = `<b style="font-weight:inherit">${words[0]}</b>${flag ? '<span class="flag"><svg viewBox="0 0 26 28"><path d="M3 2l20 9-9 4-5 10z" fill="#e6fbf6"/></svg><b>Engineer</b></span>' : ''}`;
-    if (calm) return null;
-    const out = el.firstChild, who = flag && $('.flag b', el), names = ['Engineer', 'Designer', 'You', 'Data lead', 'Designer'];
-    const W = 3.5, TOP = .4; /* swing speed, and the angle (radians) where the word changes */
-    let w = 0, a = TOP, v = 0, side = 1, rest = 0, leaving = false;
-    return { el, reset() { a = TOP; v = 0; side = 1; rest = 0; leaving = false; }, draw(r, dt) {
-      for (let k = 0; k < 4; k++) { v -= (W * W * Math.sin(a) + (leaving ? 0 : .84 * W * v)) * dt / 4; a += v * dt / 4; }
-      if (leaving) {
-        if (v * side <= 0 || Math.abs(a) >= TOP) { a = side * TOP; v = 0; leaving = false; rest = 0; w = (w + 1) % words.length; out.textContent = words[w]; if (who) who.textContent = names[w]; }
-      } else if ((rest += dt) > 3.5) { leaving = true; side = -side; v = side * W * TOP * 1.04; }
-      el.style.transform = `rotate(${a.toFixed(4)}rad)`; el.style.opacity = clamp((TOP - Math.abs(a)) / .17).toFixed(3);
+  /* the hero: our mark swings on a rope, and the rope is the edge between a question and its answer.
+     Each headline changes only while the rope has it fully covered. Grab the mark to throw it. */
+  const ASK = [['Need a|web platform?', 'We build it.'], ['Need a|mobile app?', 'We ship it.'], ['Buried in|paperwork?', 'We automate it.'], ['Ready to|sell online?', 'We open|your store.'], ['Stuck with|old software?', 'We rebuild it.']];
+  function hero(el) {
+    const a = $('.sa .shout', el), b = $('.sb .shout', el), over = $('.sb', el), bob = $('.bob', el), cord = $('i', bob), tile = $('b', bob), put = (e, t) => e.innerHTML = t.replace('|', '<br>');
+    const SPEED = 1.62, SIDE = calm ? 1 : -1;
+    let W = 0, H = 0, up = 0, len = 0, edge = .4, q = SIDE * .4, v = 0, n = 0, seen = SIDE, held = false, grab = 0, lastT = 0, box = { left: 0, top: 0 };
+    function size() {
+      W = el.clientWidth; H = el.clientHeight; up = H * (W < 700 ? 1 : .55); len = up + Math.min(H * .665, $('.sa .note', el).offsetTop - tile.offsetHeight - 18);
+      let half = 0, top = H; const keep = [a.innerHTML, b.innerHTML];
+      ASK.forEach(([x, y]) => [[b, x], [a, y]].forEach(([e, t]) => { put(e, t); half = Math.max(half, e.offsetWidth / 2); top = Math.min(top, e.offsetTop - e.offsetHeight / 2); }));
+      a.innerHTML = keep[0]; b.innerHTML = keep[1]; edge = Math.atan((half + (W < 700 ? 4 : 26)) / (top + up));
+      bob.style.top = -up + 'px'; cord.style.height = len + 'px'; tile.style.top = len + 'px';
+    }
+    function place() {
+      const m = Math.tan(clamp(q, -1.3, 1.3)), x0 = W / 2 + m * up, x1 = W / 2 + m * (up + H), far = Math.max(W, x0, x1) + 9;
+      over.style.clipPath = `polygon(${x0.toFixed(1)}px 0,${far.toFixed(0)}px 0,${far.toFixed(0)}px 100%,${x1.toFixed(1)}px 100%)`;
+      bob.style.transform = `rotate(${(-q).toFixed(5)}rad)`; tile.style.transform = `rotate(${(v * .07).toFixed(4)}rad)`;
+    }
+    const angle = e => Math.atan2(e.clientX - box.left - W / 2, e.clientY - box.top + up);
+    tile.addEventListener('pointerdown', e => { if (calm || e.button) return; e.preventDefault(); box = el.getBoundingClientRect(); held = true; grab = q - angle(e); v = 0; lastT = e.timeStamp; tile.setPointerCapture(e.pointerId); el.classList.add('held'); });
+    tile.addEventListener('pointermove', e => { if (!held) return; const to = clamp(angle(e) + grab, -1.2, 1.2), d = Math.max(4, e.timeStamp - lastT) / 1000; v = mix(v, clamp((to - q) / d, -7, 7), .5); q = to; lastT = e.timeStamp; });
+    const drop = e => { if (!held) return; held = false; el.classList.remove('held'); if (e.timeStamp - lastT > 90) v = 0; };
+    tile.addEventListener('pointerup', drop); tile.addEventListener('pointercancel', drop);
+    return { el, reset() { W = 0; size(); held = false; n = 0; seen = SIDE; v = 0; q = SIDE * edge * 1.07; if (!calm) { put(b, ASK[0][0]); put(a, ASK[0][1]); } place(); }, draw(r, dt) {
+      if (W !== el.clientWidth || H !== el.clientHeight) { size(); if (calm) q = SIDE * edge * 1.07; }
+      if (calm) return place();
+      if (!held) {
+        const full = SPEED * SPEED * (1 - Math.cos(edge * 1.07));
+        for (let k = 0; k < 4; k++) {
+          const d = dt / 4, have = v * v / 2 + SPEED * SPEED * (1 - Math.cos(q)); v -= SPEED * SPEED * Math.sin(q) * d;
+          const push = clamp((full - have) / full, -1, 1); v += push > 0 ? (Math.abs(v) > .01 ? Math.sign(v) : -Math.sign(q) || 1) * push * .9 * d : v * push * .75 * d; q += v * d;
+          if (Math.abs(q) > 1.2) { q = Math.sign(q) * 1.2; v *= -.3; }
+        }
+      }
+      if (q > edge && seen < 0) { seen = 1; n = (n + 1) % ASK.length; put(b, ASK[n][0]); } else if (q < -edge && seen > 0) { seen = -1; put(a, ASK[n][1]); }
+      place();
     } };
   }
 
@@ -121,7 +144,7 @@
     el.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
     el.addEventListener('focusin', e => { const i = cards.indexOf(e.target); if (i >= 0 && e.target.matches(':focus-visible')) { let d = i - pos; d -= Math.round(d / N) * N; pos += d; v = 0; } });
     return { el, reset() { open = calm ? 1 : -.35; v = 0; }, draw(r, dt) {
-      w = cards[0].offsetWidth || w; const step = .235, R = w * 1.12 / step; open = Math.min(1, open + dt * .62);
+      w = cards[0].offsetWidth || w; const step = .235, R = w * 1.12 / step; if (r.top < innerHeight * .8) open = Math.min(1, open + dt * .62);
       if (!held) { v *= Math.exp(-dt * 2.6); pos += v * dt * 60 + (calm || el.matches(':focus-within') ? 0 : dt * .22) + speed * .0008; }
       const e = 1 - (1 - clamp(open)) ** 4;
       cards.forEach((c, i) => { let d = i - pos; d -= Math.round(d / N) * N; const a = d * step * e, X = Math.sin(a) * R, Z = (1 - Math.cos(a)) * R;
@@ -224,15 +247,15 @@
   function measure() { sheets.forEach(s => s.style.top = Math.min(0, innerHeight - s.offsetHeight) + 'px'); foot.classList.toggle('tall', foot.offsetHeight > innerHeight + 2); }
   function mount(el) {
     $$('[data-split]', el).forEach(split); sheets = $$('.sheet', el).filter(s => !s.parentElement.closest('.sheet'));
-    FX = [].concat($$('.field', el).map(e => once(e, field)), $$('[data-swing]', el).map(e => once(e, pendulum)), $$('#arc', el).map(e => once(e, arc)), $$('[data-fill]', el).map(e => once(e, fill)), $$('.rows', el).map(e => once(e, peek)), $$('.folder', el).map(e => once(e, folder)), $$('.route', el).map(e => once(e, rope)), $$('.rope.still', el).map(e => once(e, ropeStill)), $$('[data-hang]', el).map(e => once(e, pass)), $$('[data-close]', el).map(e => once(e, closing)), $$('[data-drift]', el).map(e => once(e, drift)), [footFx]).filter(Boolean);
-    waitFor = $$('[data-split],[data-in],.hero h1', el); waitFor.forEach(e => e.classList.remove('in')); measure(); FX.forEach(f => f.reset && f.reset());
+    FX = [].concat($$('.field', el).map(e => once(e, field)), $$('#hero', el).map(e => once(e, hero)), $$('#arc', el).map(e => once(e, arc)), $$('[data-fill]', el).map(e => once(e, fill)), $$('.rows', el).map(e => once(e, peek)), $$('.folder', el).map(e => once(e, folder)), $$('.route', el).map(e => once(e, rope)), $$('.rope.still', el).map(e => once(e, ropeStill)), $$('[data-hang]', el).map(e => once(e, pass)), $$('[data-close]', el).map(e => once(e, closing)), $$('[data-drift]', el).map(e => once(e, drift)), [footFx]).filter(Boolean);
+    waitFor = $$('[data-split],[data-in],.hero h1,.reel', el); waitFor.forEach(e => e.classList.remove('in')); measure(); FX.forEach(f => f.reset && f.reset());
   }
   let clock = 0;
   function frame(dt) {
     clock += dt; const hold = document.body.classList.contains('loading');
     if (!hold) waitFor = waitFor.filter(e => { const r = e.getBoundingClientRect(); if (r.top < innerHeight * .88) { e.classList.add('in'); return false; } return true; });
-    FX.forEach(f => { const r = f.el.getBoundingClientRect(); if (near(r) && !(hold && f.reset)) f.draw(r, dt, clock); });
-    sheets.forEach((s, i) => { const n = sheets[i + 1]; if (!n) return; const c = clamp(1 - n.getBoundingClientRect().top / innerHeight); if (s.cover !== c) { s.cover = c; s.style.setProperty('--cover', c.toFixed(3)); } const gone = n.getBoundingClientRect().top < -90 ? 'hidden' : ''; if (s.style.visibility !== gone) s.style.visibility = gone; });
+    FX.forEach(f => { const own = f.el.closest('.sheet'); if (own && own.cover > .97) return; const r = f.el.getBoundingClientRect(); if (near(r) && !(hold && f.reset)) f.draw(r, dt, clock); });
+    sheets.forEach((s, i) => { const n = sheets[i + 1]; if (!n) return; const c = clamp(1 - n.getBoundingClientRect().top / innerHeight); if (s.cover !== c) { s.cover = c; s.style.setProperty('--cover', c.toFixed(3)); s.classList.toggle('still', c > .97); } const gone = n.getBoundingClientRect().top < -90 || n.cover > .97 || (s.id === 'hero' && c > .999) ? 'hidden' : ''; if (s.style.visibility !== gone) { s.style.visibility = gone; if (s.id === 'hero') s.style.contentVisibility = gone; } });
     if (mouse) { const k = 1 - Math.exp(-dt * 14); cp.x = mix(cp.x, mx.x, k); cp.y = mix(cp.y, mx.y, k); cur.style.transform = `translate(${cp.x}px,${cp.y}px)`; const u = mx.seen && document.elementFromPoint(mx.x, mx.y), t = u && u.closest('[data-cur]'), on = !!t && !hold; cur.classList.toggle('on', on); if (on && cur.firstChild.textContent !== t.dataset.cur) cur.firstChild.textContent = t.dataset.cur; }
   }
 
