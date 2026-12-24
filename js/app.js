@@ -1,34 +1,31 @@
-/* Pages, scroll and form. Decides what the house should be doing; scene.js draws it. */
+/* Pages, loader, scroll and form. scene.js draws the devices. */
 (function () {
   'use strict';
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const mix = (a, b, t) => a + (b - a) * t;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), wait = ms => new Promise(r => setTimeout(r, ms));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const P = window.Projects, S = window.Scene, G = S.target;
+  const P = window.Projects, S = window.Scene, SITE = window.SITE;
 
-  /* Floors, roof first. `level` is the floor's index in the 3D model. */
-  const FLOORS = [
-    { level: 4, name: 'Care and support', short: 'Monitoring, fixes and steady improvement', text: 'The roof keeps the weather out. We watch your software around the clock, patch it before problems spread, and set aside time every month to make it better.', list: ['Monitoring', 'Security updates', 'Performance', 'Monthly improvements'] },
-    { level: 3, name: 'Product design', short: 'Research, prototypes and interfaces', text: 'The top-floor studio, where the light is good. We watch how people work today, prototype what could be better, and test it with them until it feels obvious.', list: ['User research', 'Prototypes', 'Interface design', 'Design systems'] },
-    { level: 2, name: 'Web and mobile apps', short: 'The part your customers live in', text: 'The main floor, and the one everyone sees. Fast web platforms and native mobile apps that stay quick on old phones and poor connections.', list: ['Web platforms', 'iPhone and Android', 'Online stores', 'Internal tools'] },
-    { level: 1, name: 'Data and AI', short: 'Answers, predictions and automation', text: 'The library at ground level. We bring scattered data into one place you can trust, then add AI where it saves real hours, with a person able to overrule it.', list: ['Data platforms', 'Assistants', 'Document processing', 'Forecasting'] },
-    { level: 0, name: 'Cloud and platforms', short: 'Hosting, integrations and security', text: 'The foundations. Infrastructure that scales without drama, releases that take minutes, and clean connections to the systems you already run.', list: ['Cloud architecture', 'Integrations', 'Release automation', 'Migrations'] }
+  /* Order matches the layers in the 3D stack, top first. */
+  const SERVICES = [
+    { name: 'Product design', text: 'We watch how people work today, sketch what could be better, and test clickable prototypes until using them feels obvious.', list: ['User research', 'Prototypes', 'Interface design', 'Design systems'] },
+    { name: 'Web and mobile apps', text: 'Fast web platforms and native mobile apps. Accessible, tested on real devices, and built so new features stay cheap to add.', list: ['Web platforms', 'iPhone and Android', 'Online stores', 'Internal tools'] },
+    { name: 'AI and automation', text: 'Assistants, document reading and forecasting, used where they save real hours. Every answer shows its source, and a person can overrule it.', list: ['Assistants', 'Document processing', 'Workflow automation', 'Forecasting'] },
+    { name: 'Data and integrations', text: 'We connect the systems you already run, clean up what is in them, and give everyone the same numbers.', list: ['APIs', 'Data platforms', 'Dashboards', 'Migrations'] },
+    { name: 'Cloud and support', text: 'Infrastructure that grows with you and releases that take minutes. We monitor it, patch it, and pick up when something breaks.', list: ['Cloud architecture', 'Release automation', 'Monitoring', 'Security updates'] }
   ];
 
-  /* ---------- fill in repeated markup ---------- */
-  const SHAPE = ['M8 52h60v10H8z', 'M12 40h40v10H12z', 'M8 28h68v10H8z', 'M12 16h34v10H12z', 'M8 6h44v8H8z'];
-  $('#storeys').innerHTML = FLOORS.map(f => `<li><a href="#services"><svg viewBox="0 0 84 66" aria-hidden="true">${SHAPE.map((d, i) => `<path d="${d}"${i === f.level ? ' class="on"' : ''}/>`).join('')}</svg><div><h3>${f.name}</h3><p>${f.short}</p></div></a></li>`).join('');
-  $('#floors').innerHTML = FLOORS.map(f => `<article class="floor"><div><h2>${f.name}</h2><p>${f.text}</p><ul>${f.list.map(x => `<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+  /* ---------- repeated markup ---------- */
   const tint = p => `style="--c:${p.c};--t:${p.t}"`;
+  $('#layers').innerHTML = SERVICES.map(f => `<article class="floor"><div><h2>${f.name}</h2><p>${f.text}</p><ul>${f.list.map(x => `<li>${x}</li>`).join('')}</ul></div></article>`).join('');
   $('#reel').innerHTML = P.map(p => `<li><a href="#case-${p.id}" ${tint(p)}><div class="pic">${p.art()}</div><div class="cap"><h3>${p.name}</h3><p>${p.line}</p></div></a></li>`).join('');
   $('#bands').innerHTML = P.map(p => `<a class="band" href="#case-${p.id}" ${tint(p)}><div><h2>${p.name}</h2><p class="lead">${p.line}</p><span class="go">Read the case study</span></div><div class="pic">${p.art()}</div></a>`).join('');
   $('#footwork').innerHTML = P.map(p => `<li><a href="#case-${p.id}">${p.name}</a></li>`).join('');
-  $('#gantt').innerHTML = '<div class="phases"><b></b><div class="t"><span>Survey</span><span>Drawings</span><span>Build</span><span>Care</span></div></div>' + [
+  $('#gantt').innerHTML = '<div class="phases"><b></b><div class="t"><span>Research</span><span>Prototype</span><span>Build</span><span>Support</span></div></div>' + [
     ['Project lead', [[1, 5, 1]]], ['Product designer', [[1, 3, 1], [3, 4, 0]]], ['Lead engineer', [[1, 2, 0], [2, 4, 1], [4, 5, 0]]], ['Engineers', [[3, 4, 1], [4, 5, 0]]], ['Quality engineer', [[2, 3, 0], [3, 4, 1], [4, 5, 0]]]
   ].map(([n, b]) => `<div><b>${n}</b><div class="t">${b.map(([a, z, f]) => `<i class="${f ? 'full' : ''}" style="grid-column:${a}/${z};grid-row:1"></i>`).join('')}</div></div>`).join('');
   const chip = (type, name, v, i, on) => `<label><input type="${type}" name="${name}" id="${name}-${i}" value="${v}"${on ? ' checked' : ''}><span>${v}</span></label>`;
-  $('#needs').innerHTML = FLOORS.map((f, i) => chip('checkbox', 'need', f.name, i, i === 2)).join('');
+  $('#needs').innerHTML = SERVICES.map((f, i) => chip('checkbox', 'need', f.name, i, i < 2)).join('');
   $('#stage').innerHTML = ['Just an idea', 'Designs exist', 'Replacing a system', 'Improving a live product'].map((v, i) => chip('radio', 'stage', v, i, !i)).join('');
   $('#when').innerHTML = ['Within 3 months', '3 to 6 months', '6 to 12 months', 'No fixed date'].map((v, i) => chip('radio', 'when', v, i, i === 1)).join('');
 
@@ -41,90 +38,85 @@
       <a class="next" href="#case-${n.id}" ${tint(n)}><p>Next project</p><h2>${n.name}</h2></a>`;
   };
 
-  /* ---------- the house on each page ---------- */
-  const ALL = [1, 1, 1, 1, 1], NONE = [0, 0, 0, 0, 0];
-  const progress = el => { const r = el.getBoundingClientRect(); return (innerHeight / 2 - r.top) / r.height; }; // 0 to 1 as the block crosses mid-screen
-  const only = (i, on = 1, off = 0) => ALL.map((_, k) => k === i ? on : off);
-  const heroTilt = () => clamp(scrollY / innerHeight);
-  const base = (sky, o) => Object.assign(G, { sky, az: 26, el: 5, r: 74, tx: 0, ty: 6.6, sx: -.19, sy: .02, py: -.13, explode: 0, build: 5, lines: 0, lights: ALL, pull: NONE, speed: 2 }, o);
+  /* ---------- what the scene shows, by page and scroll ---------- */
+  const progress = el => { const r = el.getBoundingClientRect(); return (innerHeight / 2 - r.top) / r.height; };
   const passed = el => el.getBoundingClientRect().bottom < innerHeight * .1;
-
+  const needsOn = () => $$('#needs input').map(x => x.checked ? 1 : 0);
+  const narrow = () => innerWidth <= 960;
   const SHOTS = {
     home() {
       const b = $('#build'), q = progress(b) * 4;
-      if (passed(b)) return base('dusk', { az: -34, el: 7, r: 66, sx: -.15, ty: 4 });
-      if (q < -.35) return base('dusk', { az: mix(26, 14, heroTilt()), el: mix(4, 9, heroTilt()) });
-      const s = clamp(q, 0, 4);
-      base('dusk', { az: mix(-30, 38, s / 4), el: mix(26, 7, clamp((s - .8) / 2.4)), r: 70, ty: 5, sx: -.17, speed: 3.5,
-        lines: s < .75 ? 0 : clamp((s - .75) * 2.5) * clamp((3.1 - s) * 1.6) * .9, build: clamp((s - 1.7) / 1.2) * 5, lights: ALL.map((_, i) => clamp((s - 2.95 - i * .1) * 6)) });
+      if (passed(b)) return S.show('outro', { stage: 3 });
+      if (q < -.5) return S.show(scrollY > innerHeight * .35 ? 'hero2' : 'hero', { stage: 3 });
+      const i = clamp(Math.floor(q), 0, 3); S.show('step' + i, { stage: [0, 1, clamp(1.4 + (q - 2) * 1.25, 1.4, 2.4), 3][i] });
     },
     services() {
-      const f = $('#floors'), q = progress(f) * 5;
-      if (passed(f)) return base('morning', { az: -30, el: 10, r: 66 });
-      if (q < -.25) return base('morning', { az: mix(34, 38, heroTilt()), el: mix(8, 16, heroTilt()), explode: 0 });
-      const i = clamp(Math.floor(q), 0, 4), lv = FLOORS[i].level;
-      base('morning', { az: 38 - q * 5, el: 17, r: 78, sx: -.22, explode: 1, ty: [1, 9.5, 18, 26.5, 35][lv], lights: only(lv, 2.4, .1), pull: only(lv), speed: 2.6 });
+      const f = $('#layers'), q = progress(f) * 5;
+      if (passed(f)) return S.show('stackIn');
+      if (q < -.25) return S.show('stackIn');
+      S.show('stack', { active: clamp(Math.floor(q), 0, 4) });
     },
-    work() { base('golden', { az: mix(48, 36, heroTilt()), el: 6, r: 72, ...(scrollY > innerHeight * 1.5 ? { az: -42, el: 8 } : {}) }); },
-    case() { base('golden', { az: 48 }); },
-    studio() { base('mist', { az: mix(14, 24, heroTilt()), el: 3, r: 76, ...(scrollY > innerHeight * 1.5 ? { az: 40, el: 14, r: 68 } : {}) }); },
-    contact() {
-      const on = $$('#needs input').map(x => x.checked), l = [0, 0, 0, 0, 0]; FLOORS.forEach((f, i) => l[f.level] = on[i] ? 1.15 : 0);
-      base('night', innerWidth > 960 ? { az: 30, el: 6, r: 100, sx: -.27, sy: -.02, lights: l } : { az: 30, el: 6, r: 70, sx: 0, py: .17, lights: l });
-    }
+    work() { S.show(scrollY > innerHeight * 1.5 ? 'boardsOut' : 'boards'); },
+    case() { S.show('none'); },
+    about() { S.show(scrollY > innerHeight * 1.5 ? 'outro' : 'people', { stage: 3 }); },
+    contact() { S.show('pick', { on: needsOn(), lift: narrow() ? 3.1 : 0 }); }
   };
-  const SKY = { home: 'dusk', services: 'morning', work: 'golden', case: 'golden', studio: 'mist', contact: 'night' };
+  const GROUND = { home: 'blue', services: 'ink', work: 'pale', case: 'pale', about: 'coral', contact: 'blue' };
+  const LABEL = { home: 'Home', services: 'Services', work: 'Work', about: 'About', contact: 'Contact' };
+
+  /* ---------- loader ---------- */
+  const load = $('#load'), cells = load.querySelector('.cells'), bar = $('#loadbar'); let cellCount = 0;
+  function tile() {
+    const cx = innerWidth > innerHeight ? 12 : 6, cy = innerWidth > innerHeight ? 7 : 11; if (cellCount === cx * cy) return; cellCount = cx * cy;
+    load.style.setProperty('--cx', cx); load.style.setProperty('--cy', cy);
+    cells.innerHTML = Array.from({ length: cx * cy }, (_, i) => `<i style="--d:${Math.round(((i % cx) / cx * .6 + Math.floor(i / cx) / cy * .4) * 230 + Math.random() * 110)}"></i>`).join('');
+  }
+  const meter = v => bar.style.transform = `scaleX(${v})`;
+  async function cover(name) { tile(); $('#loadname').textContent = name; meter(0); load.classList.remove('off'); void load.offsetWidth; document.body.classList.add('loading'); load.classList.add('on'); setTimeout(meter, 260, .55); await wait(calm ? 0 : 640); }
+  function uncover() { load.classList.add('off'); load.classList.remove('on', 'first'); document.body.classList.remove('loading'); clearTimeout(uncover.t); uncover.t = setTimeout(() => load.classList.remove('off'), 760); }
 
   /* ---------- routing ---------- */
-  let page = '', timer = 0;
+  let page = '', route = '', trip = 0;
+  const find = r => { const pr = P.find(p => 'case-' + p.id === r); return { pr, name: pr ? 'case' : LABEL[r] ? r : 'home' }; };
   function split(h) {
-    if (!h || h.dataset.done) return; h.dataset.done = 1;
-    h.setAttribute('aria-label', h.textContent);
+    if (!h || h.dataset.done) return; h.dataset.done = 1; h.setAttribute('aria-label', h.textContent);
     h.innerHTML = h.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`).join(' ');
   }
-  function show(route, first) {
-    const pr = P.find(p => 'case-' + p.id === route), name = pr ? 'case' : SHOTS[route] && route !== 'case' ? route : 'home';
-    page = name;
+  function show(r, first) {
+    const { pr, name } = find(r); page = name;
     $$('[data-page]').forEach(d => d.hidden = d.dataset.page !== name);
-    const el = $(`[data-page=${name}]`);
-    if (pr) el.innerHTML = casePage(pr);
+    const el = $(`[data-page=${name}]`); if (pr) el.innerHTML = casePage(pr);
     document.title = pr ? `${pr.name} case study` : el.dataset.title;
-    document.body.dataset.sky = SKY[name]; document.body.dataset.on = name;
-    const h = el.querySelector('h1'); split(h);
+    document.body.dataset.ground = GROUND[name]; document.body.dataset.on = name;
+    split(el.querySelector('h1'));
     $$('#nav a').forEach(a => a.getAttribute('href') === '#' + (pr ? 'work' : name) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    window.scrollTo(0, 0); lastY = 0;
-    $('#main').classList.remove('leaving');
-    if (!first) $('#main').focus({ preventScroll: true });
-    SHOTS[page](); head(); if (calm) S.still();
+    window.scrollTo(0, 0); lastY = 0; if (!first) $('#main').focus({ preventScroll: true });
+    S.clear(); SHOTS[page](); head(); if (calm) S.still();
   }
-  let route = '';
-  function go(first) {
-    const r = location.hash.slice(1) || 'home'; if (r === route) return; route = r;
-    menu(false); clearTimeout(timer);
-    if (first || calm) return show(r, first);
-    $('#main').classList.add('leaving'); timer = setTimeout(show, 280, r);
+  async function go() {
+    const r = location.hash.slice(1) || 'home'; if (r === route) return; route = r; const me = ++trip, { pr, name } = find(r); menu(false);
+    if (!ready) return; // the first load shows whatever route is current when it finishes
+    await cover(pr ? pr.name : LABEL[name]); if (me !== trip) return;
+    show(r); meter(1); await wait(calm ? 0 : 520); if (me === trip) uncover();
   }
-  addEventListener('hashchange', () => go(false));
-  document.addEventListener('click', e => { // a link to the page you are on goes back to its top
+  addEventListener('hashchange', go);
+  document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
     if (a.id === 'skip') { e.preventDefault(); $('#main').focus(); return; }
     if (a.getAttribute('href').slice(1) === route) { e.preventDefault(); menu(false); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); }
   });
 
   /* ---------- header ---------- */
-  let lastY = 0;
-  const bar = $('#top');
+  let lastY = 0; const top = $('#top');
   function menu(on) { document.body.classList.toggle('menuopen', on); $('#menu').setAttribute('aria-expanded', on); }
   $('#menu').onclick = () => menu(!document.body.classList.contains('menuopen'));
   addEventListener('keydown', e => e.key === 'Escape' && menu(false));
   function head() {
-    const y = scrollY;
-    if (Math.abs(y - lastY) > 6) { bar.classList.toggle('away', y > lastY && y > 120); lastY = y; }
-    // Clear over the sky, white over a page panel
-    const under = $$('main .panel,main .casehero,main .band,main .next,main form,footer').some(s => { const r = s.getBoundingClientRect(); return r.height && r.top < 40 && r.bottom > 40; });
-    bar.classList.toggle('solid', under && (page !== 'contact' || y > 20));
+    const y = scrollY; if (Math.abs(y - lastY) > 6) { top.classList.toggle('away', y > lastY && y > 120); lastY = y; }
+    const under = $$('main .panel,main .tiles,main .casehero,main .band,main .next,main form,footer').some(s => { const r = s.getBoundingClientRect(); return r.height && r.top < 40 && r.bottom > 40; });
+    top.classList.toggle('solid', under && (page !== 'contact' || y > 20));
   }
-  bar.addEventListener('focusin', () => bar.classList.remove('away'));
+  top.addEventListener('focusin', () => top.classList.remove('away'));
 
   /* ---------- project reel ---------- */
   const reel = $('#reel');
@@ -132,47 +124,63 @@
   $('#prev').onclick = () => slide(-1); $('#next').onclick = () => slide(1);
   reel.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); slide(e.key === 'ArrowRight' ? 1 : -1); } });
 
-  /* ---------- project planner ---------- */
+  /* ---------- contact form, delivered by Formspree ---------- */
   const picked = n => $$(`#${n} input:checked`).map(i => i.value);
-  function lightUp() {
-    const n = picked('needs');
-    $('#status').textContent = n.length ? `${n.length} of 5 floors lit: ${n.join(', ').toLowerCase().replace('ai', 'AI')}` : 'No floors lit yet. Pick at least one.';
+  function chosen() {
+    const n = picked('needs'); $('#status').textContent = n.length ? `Your stack: ${n.length} of 5 services` : 'Pick at least one service to start your stack.';
     if (page === 'contact') { SHOTS.contact(); if (calm) S.still(); }
   }
-  $('#needs').addEventListener('change', lightUp);
-  $('#form').addEventListener('submit', e => {
+  $('#needs').addEventListener('change', chosen);
+  function finish(title, text, details) { $('#ready').textContent = title; $('#readytext').textContent = text; $('#fallback').hidden = !details; if (details) $('#out').textContent = details; $('#copy').textContent = 'Copy details'; $('#result').hidden = false; $('#ready').focus(); }
+  $('#form').addEventListener('submit', async e => {
     e.preventDefault();
-    const n = picked('needs'), name = $('#name').value.trim(), mail = $('#email').value.trim(), about = $('#about').value.trim();
-    const [msg, el] = !n.length ? ['Pick at least one floor so we know what to price.', $('#needs input')] : !name ? ['Add your name so we know who to reply to.', $('#name')] : !/^\S+@\S+\.\S+$/.test(mail) ? ['Check the email address. It should look like name@company.com.', $('#email')] : ['', null];
-    $('#err').textContent = msg; $('#result').hidden = !!msg; if (msg) return el.focus();
-    const text = `Project brief from ${name}\n${mail}\n\nWe need: ${n.join(', ')}\nWhere we are: ${picked('stage')[0]}\nLive by: ${picked('when')[0]}${about ? '\n\n' + about : ''}`;
-    $('#out').textContent = text; $('#copy').textContent = 'Copy brief';
-    $('#mail').href = `mailto:hello@trueurban.example?subject=${encodeURIComponent('Project brief from ' + name)}&body=${encodeURIComponent(text)}`;
-    $('#ready').focus();
+    const n = picked('needs'), name = $('#name').value.trim(), mail = $('#email').value.trim(), about = $('#message').value.trim(), send = $('#send');
+    const [msg, el] = !n.length ? ['Pick at least one service so we know what to price.', $('#needs input')] : !name ? ['Add your name so we know who to reply to.', $('#name')] : !/^\S+@\S+\.\S+$/.test(mail) ? ['Check the email address. It should look like name@company.com.', $('#email')] : ['', null];
+    $('#err').textContent = msg; $('#result').hidden = true; if (msg) return el.focus();
+    const stage = picked('stage')[0], when = picked('when')[0];
+    const text = `Project enquiry from ${name}\n${mail}\n\nWe need: ${n.join(', ')}\nWhere we are: ${stage}\nLive by: ${when}${about ? '\n\n' + about : ''}`;
+    $('#mail').href = `mailto:${SITE.email}?subject=${encodeURIComponent('Project enquiry from ' + name)}&body=${encodeURIComponent(text)}`;
+    if (!SITE.formspreeId) return finish('Your details are ready to send', `Copy them or open them in your email app, and send to ${SITE.email}.`, text);
+    send.disabled = true; send.textContent = 'Sending';
+    try {
+      const res = await fetch(`https://formspree.io/f/${SITE.formspreeId}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name, email: mail, services: n.join(', '), stage, timeline: when, message: about || '(left blank)', _subject: `Project enquiry from ${name}`, _gotcha: $('#site').value }) });
+      if (!res.ok) throw new Error(res.status);
+      ['name', 'email', 'message'].forEach(i => { $('#' + i).value = ''; $('#' + i).dispatchEvent(new Event('input', { bubbles: true })); });
+      finish('Your project details are sent', `Thanks, ${name}. We'll reply to ${mail}.`);
+    } catch (x) { finish('Your details did not send', `The connection to our form service failed. Copy your details below and email them to ${SITE.email}.`, text); }
+    send.disabled = false; send.textContent = 'Send project details';
   });
-  $('#copy').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText($('#out').textContent); b.textContent = 'Brief copied'; } catch (x) { const s = getSelection(); s.selectAllChildren($('#out')); b.textContent = 'Selected, press copy'; } };
+  $('#copy').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText($('#out').textContent); b.textContent = 'Details copied'; } catch (x) { getSelection().selectAllChildren($('#out')); b.textContent = 'Selected, press copy'; } };
 
-  /* ---------- run ---------- */
-  const alive = S.init($('#house'));
-  if (!alive) document.body.classList.add('nogl');
-  go(true); lightUp();
-  addEventListener('scroll', () => { head(); if (calm && alive) { SHOTS[page](); S.still(); } }, { passive: true });
-  addEventListener('resize', () => { head(); if (calm && alive) { SHOTS[page](); S.still(); } });
+  /* ---------- project drawings become textures for the 3D boards ---------- */
+  async function fontData() { try { const b = await (await fetch('fonts/mona-sans-latin-wdth-normal.woff2')).blob(); return await new Promise((r, j) => { const f = new FileReader(); f.onload = () => r(f.result); f.onerror = j; f.readAsDataURL(b); }); } catch (e) { return ''; } }
+  const picture = (p, font) => new Promise(done => {
+    const i = new Image(), css = font ? `<style>@font-face{font-family:"Mona Sans";src:url(${font});font-weight:200 900}</style>` : '';
+    i.onload = () => { p.board.img = i; done(); }; i.onerror = done;
+    i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(p.art().replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" ').replace('>', `>${css}<clipPath id="screen"><rect width="300" height="630" rx="42"/></clipPath>`));
+  });
+
+  /* ---------- start ---------- */
+  let ready = false; tile(); document.body.classList.add('loading'); route = location.hash.slice(1) || 'home';
+  const alive = S.init($('#scene'));
+  (async function start() {
+    const t0 = performance.now(); let done = 0; const jobs = [];
+    const track = p => { jobs.push(Promise.race([p, wait(6000)]).catch(() => {}).then(() => { done++; meter(done / jobs.length); })); };
+    const fonts = document.fonts ? Promise.all(['500 20px "Mona Sans"', '680 20px "Mona Sans"', '500 20px "JetBrains Mono"'].map(f => document.fonts.load(f))) : Promise.resolve();
+    track(fonts); if (alive) { const fd = fontData(); P.forEach(p => track(fd.then(f => picture(p, f)))); }
+    track(wait(calm ? 0 : 500)); track(wait(calm ? 0 : 1000));
+    await Promise.all(jobs);
+    if (alive) for (const s of S.screens()) { s.paint(4); if (performance.now() - t0 < 5000) await wait(0); }
+    const least = 1700 - (performance.now() - t0); if (!calm && least > 0) await wait(least);
+    ready = true; show(route, true); chosen(); if (!calm) run(); uncover();
+  })();
+
+  addEventListener('scroll', () => { if (!ready) return; head(); if (calm && alive) { SHOTS[page](); S.still(); } }, { passive: true });
+  addEventListener('resize', () => { tile(); if (!ready) return; head(); if (calm && alive) { SHOTS[page](); S.still(); } });
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !calm) { S.pointer.x = e.clientX / innerWidth * 2 - 1; S.pointer.y = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
-
-  if (alive && !calm) {
-    // Opening: the floors land one after another, then the lights come on
-    let start = 0, prev = 0; const opening = page !== 'case' && page !== 'contact';
-    S.snap(); if (opening) { S.set('build', 0); S.set('lights', NONE); S.set('az', G.az - 16); }
-    const windowSeen = () => $$('main [data-page]:not([hidden]) .open').some(o => { const r = o.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
-    requestAnimationFrame(function tick(now) {
-      if (!start) start = prev = now;
-      const dt = Math.min(.1, (now - prev) / 1000), t = (now - start) / 1000; prev = now;
-      SHOTS[page]();
-      if (opening && t < 4 && scrollY < innerHeight) { const b = clamp((t - .1) / 2.4) * 5; G.build = b; S.set('build', b); G.lights = G.lights.map((v, i) => t > 2.1 + i * .22 ? v : 0); }
-      S.frame(dt, windowSeen());
-      requestAnimationFrame(tick);
-    });
+  function run() {
+    if (!alive) return; let prev = 0;
+    const seen = () => $$('main [data-page]:not([hidden]) .open').some(o => { const r = o.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
+    requestAnimationFrame(function tick(now) { const dt = prev ? Math.min(.1, (now - prev) / 1000) : .016; prev = now; SHOTS[page](); S.frame(dt, seen()); requestAnimationFrame(tick); });
   }
-  window.addEventListener('load', () => S.resize && S.resize());
 })();
