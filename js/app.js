@@ -30,7 +30,7 @@
   $('#gantt').innerHTML = '<div class="phases"><b></b><div class="t"><span>Research</span><span>Prototype</span><span>Build</span><span>Support</span></div></div>' + [
     ['Project lead', [[1, 5, 1]]], ['Product designer', [[1, 3, 1], [3, 4, 0]]], ['Lead engineer', [[1, 2, 0], [2, 4, 1], [4, 5, 0]]], ['Engineers', [[3, 4, 1], [4, 5, 0]]], ['Quality engineer', [[2, 3, 0], [3, 4, 1], [4, 5, 0]]]
   ].map(([n, b], r) => `<div><b>${n}</b><div class="t">${b.map(([a, z, f]) => `<i class="${f ? 'full' : ''}" style="grid-column:${a}/${z};grid-row:1;--i:${a + r}"></i>`).join('')}</div></div>`).join('');
-  $$('[data-close]').forEach(s => s.innerHTML = `<div class="pin"><p class="name" aria-hidden="true"><b>True</b><b>Urban</b></p><div class="grow">${MARK}<div><h2 aria-label="Got something to build? Start with an idea"><span aria-hidden="true">Start with</span><span class="type" aria-hidden="true" data-type="an idea|a sketch|a deadline|old software"></span></h2><a class="btn" href="#contact"><span>Start a project</span><i>${AR}</i></a></div></div></div>`);
+  $$('[data-close]').forEach(s => s.innerHTML = `<div class="pin"><p class="name" aria-hidden="true"><b>True</b><b>Urban</b></p><div class="grow">${MARK}<div><h2 aria-label="Got something to build? Start with an idea"><span aria-hidden="true">Start with</span><span class="swing" aria-hidden="true" data-swing="an idea|a sketch|a deadline|old software"></span></h2><a class="btn" href="#contact"><span>Start a project</span><i>${AR}</i></a></div></div></div>`);
   const chip = (type, name, v, i, on) => `<label><input type="${type}" name="${name}" id="${name}-${i}" value="${v}"${on ? ' checked' : ''}><span>${v}</span></label>`;
   $('#needs').innerHTML = SERVICES.map((f, i) => chip('checkbox', 'need', f.name, i, i < 2)).join('');
   $('#stage').innerHTML = ['Just an idea', 'Designs exist', 'Replacing a system', 'Improving a live product'].map((v, i) => chip('radio', 'stage', v, i, !i)).join('');
@@ -92,16 +92,20 @@
     } };
   }
 
-  /* words that type themselves, with a teammate's cursor holding the end */
-  function typer(el) {
-    const words = el.dataset.type.split('|'), flag = !!el.closest('.hero');
-    el.innerHTML = `<b style="font-weight:inherit"></b>${flag ? '<span class="flag"><svg viewBox="0 0 26 28"><path d="M3 2l20 9-9 4-5 10z" fill="#e6fbf6"/></svg><b>Engineer</b></span>' : ''}`;
-    const out = el.firstChild, who = flag && $('.flag b', el), names = ['Engineer', 'Designer', 'You', 'Data lead', 'Designer']; let w = 0, n = 0, dir = 1, hold = .5;
-    if (calm) { out.textContent = words[0]; return null; }
-    out.textContent = '\u200b';
-    return { el, draw(r, dt) {
-      hold -= dt; if (hold > 0) return; n += dir; const s = words[w]; out.textContent = s.slice(0, n) || '\u200b'; hold = dir > 0 ? .055 + Math.random() * .05 : .026;
-      if (dir > 0 && n >= s.length) { dir = -1; hold = 2.3; } else if (dir < 0 && n <= 0) { dir = 1; w = (w + 1) % words.length; if (who) who.textContent = names[w]; hold = .3; }
+  /* words on a pendulum: each swings away, changes at the top of the arc, then swings back and settles */
+  function pendulum(el) {
+    const words = el.dataset.swing.split('|'), flag = !!el.closest('.hero');
+    el.innerHTML = `<b style="font-weight:inherit">${words[0]}</b>${flag ? '<span class="flag"><svg viewBox="0 0 26 28"><path d="M3 2l20 9-9 4-5 10z" fill="#e6fbf6"/></svg><b>Engineer</b></span>' : ''}`;
+    if (calm) return null;
+    const out = el.firstChild, who = flag && $('.flag b', el), names = ['Engineer', 'Designer', 'You', 'Data lead', 'Designer'];
+    const W = 3.5, TOP = .4; /* swing speed, and the angle (radians) where the word changes */
+    let w = 0, a = TOP, v = 0, side = 1, rest = 0, leaving = false;
+    return { el, reset() { a = TOP; v = 0; side = 1; rest = 0; leaving = false; }, draw(r, dt) {
+      for (let k = 0; k < 4; k++) { v -= (W * W * Math.sin(a) + (leaving ? 0 : .84 * W * v)) * dt / 4; a += v * dt / 4; }
+      if (leaving) {
+        if (v * side <= 0 || Math.abs(a) >= TOP) { a = side * TOP; v = 0; leaving = false; rest = 0; w = (w + 1) % words.length; out.textContent = words[w]; if (who) who.textContent = names[w]; }
+      } else if ((rest += dt) > 3.5) { leaving = true; side = -side; v = side * W * TOP * 1.04; }
+      el.style.transform = `rotate(${a.toFixed(4)}rad)`; el.style.opacity = clamp((TOP - Math.abs(a)) / .17).toFixed(3);
     } };
   }
 
@@ -220,7 +224,7 @@
   function measure() { sheets.forEach(s => s.style.top = Math.min(0, innerHeight - s.offsetHeight) + 'px'); foot.classList.toggle('tall', foot.offsetHeight > innerHeight + 2); }
   function mount(el) {
     $$('[data-split]', el).forEach(split); sheets = $$('.sheet', el).filter(s => !s.parentElement.closest('.sheet'));
-    FX = [].concat($$('.field', el).map(e => once(e, field)), $$('[data-type]', el).map(e => once(e, typer)), $$('#arc', el).map(e => once(e, arc)), $$('[data-fill]', el).map(e => once(e, fill)), $$('.rows', el).map(e => once(e, peek)), $$('.folder', el).map(e => once(e, folder)), $$('.route', el).map(e => once(e, rope)), $$('.rope.still', el).map(e => once(e, ropeStill)), $$('[data-hang]', el).map(e => once(e, pass)), $$('[data-close]', el).map(e => once(e, closing)), $$('[data-drift]', el).map(e => once(e, drift)), [footFx]).filter(Boolean);
+    FX = [].concat($$('.field', el).map(e => once(e, field)), $$('[data-swing]', el).map(e => once(e, pendulum)), $$('#arc', el).map(e => once(e, arc)), $$('[data-fill]', el).map(e => once(e, fill)), $$('.rows', el).map(e => once(e, peek)), $$('.folder', el).map(e => once(e, folder)), $$('.route', el).map(e => once(e, rope)), $$('.rope.still', el).map(e => once(e, ropeStill)), $$('[data-hang]', el).map(e => once(e, pass)), $$('[data-close]', el).map(e => once(e, closing)), $$('[data-drift]', el).map(e => once(e, drift)), [footFx]).filter(Boolean);
     waitFor = $$('[data-split],[data-in],.hero h1', el); waitFor.forEach(e => e.classList.remove('in')); measure(); FX.forEach(f => f.reset && f.reset());
   }
   let clock = 0;
