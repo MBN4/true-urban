@@ -147,7 +147,7 @@
     $('#err').textContent = msg; $('#result').hidden = !!msg; if (msg) return el.focus();
     const text = `Project brief from ${name}\n${mail}\n\nWe need: ${n.join(', ')}\nWhere we are: ${picked('stage')[0]}\nLive by: ${picked('when')[0]}${about ? '\n\n' + about : ''}`;
     $('#out').textContent = text; $('#copy').textContent = 'Copy brief';
-    $('#mail').href = `mailto:hello@northgable.example?subject=${encodeURIComponent('Project brief from ' + name)}&body=${encodeURIComponent(text)}`;
+    $('#mail').href = `mailto:hello@trueurban.example?subject=${encodeURIComponent('Project brief from ' + name)}&body=${encodeURIComponent(text)}`;
     $('#ready').focus();
   });
   $('#copy').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText($('#out').textContent); b.textContent = 'Brief copied'; } catch (x) { const s = getSelection(); s.selectAllChildren($('#out')); b.textContent = 'Selected, press copy'; } };

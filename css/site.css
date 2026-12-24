@@ -1,4 +1,4 @@
-/* Northgable: Mona Sans throughout, set wide for display and normal for reading. */
+/* True Urban: Mona Sans throughout, set wide for display and normal for reading. */
 @font-face{font-family:"Mona Sans";src:url(../fonts/mona-sans-latin-wdth-normal.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
 :root{color-scheme:light;
   --ink:#0d1a33;--paper:#fff;--lamp:#ffc65c;--quiet:#55617a;--rule:#d5dbe6;
@@ -166,12 +166,12 @@ fieldset{border:0;margin:0 0 34px;padding:0}legend,label.f{font-weight:620;font-
   .step>div,.floor>div{max-width:560px;background:rgb(var(--veil)/.93);padding:24px;border-radius:14px}
   .step p,.floor p{margin-top:12px;font-size:1.02rem}.floor ul{margin-top:16px}
   .three{grid-template-columns:minmax(0,1fr)}.three>li{min-height:0}
-  footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 18px}footer li{font-size:.94rem}
+  footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 18px}footer li{font-size:.86rem}
   .brief{grid-template-columns:minmax(0,1fr)}.houseside{order:-1;height:58svh;position:relative;padding:20px var(--gut)}.brief form{padding:44px var(--gut) 60px}
 }
 @media(max-width:960px) and (min-aspect-ratio:5/4){.hero>div,.hero.wide>div,.window>div{max-width:44vw}}
 @media(max-width:600px){
-  body{font-size:16px}.logo{font-size:1.08rem}header .btn{display:none}.reel li{flex-basis:86vw}.cap,.crops,.pairs,.two{grid-template-columns:minmax(0,1fr)}.cap{gap:6px}
+  body{font-size:16px}.hero .row{gap:10px}.hero .btn{padding-inline:20px}.logo{font-size:1.08rem}header .btn{display:none}.reel li{flex-basis:86vw}.cap,.crops,.pairs,.two{grid-template-columns:minmax(0,1fr)}.cap{gap:6px}
   .gantt>div{grid-template-columns:minmax(0,1fr)}.gantt b{padding:14px 0 0}.gantt .t{height:54px}.gantt .phases b{display:none}.gantt .phases .t{height:auto;background:none}.gantt .phases span{padding:0 0 10px;font-size:.82rem}
   .stack dl{grid-template-columns:minmax(0,1fr)}.stack dt{border:0;padding-bottom:0}.stack dd{padding-top:4px}
 }

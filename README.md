@@ -1,4 +1,4 @@
-# Northgable website
+# True Urban website
 
 Static site, no build step. Upload the folder to any web host. To preview, open `index.html` in a browser.
 
@@ -8,7 +8,7 @@ Static site, no build step. Upload the folder to any web host. To preview, open 
 - `js/scene.js`: the 3D house, sky colours (`SKIES`) and landscape
 - `css/site.css`: colours and type (top of file)
 
-Replace the name "Northgable" (all files), `hello@northgable.example` and the phone number.
+Replace the placeholder email `hello@trueurban.example` and the phone number with your own.
 The contact form writes a brief for the visitor to copy or email. To receive it directly, post it to your own endpoint in the `submit` handler in `js/app.js`.
 
 Three.js 0.160 (MIT) and Mona Sans (SIL Open Font License) are included locally.
