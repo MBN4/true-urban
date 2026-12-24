@@ -1,6 +1,6 @@
 # True Urban website
 
-Static site, no build step. Upload the folder to any web host. To preview, run a local server (`python3 -m http.server`) and open the address it prints.
+Static site, no build step and no libraries. Upload the folder to any web host. To preview, run `python3 -m http.server` in this folder and open the address it prints.
 
 ## Connect the contact form
 
@@ -13,12 +13,12 @@ Until an ID is set, the form shows visitors their details to copy or email inste
 ## Where things are
 
 - `js/config.js`: Formspree ID and contact email
-- `index.html`: page text
-- `js/content.js`: the four sample projects and their drawings
-- `js/app.js`: services, loader, page routing and form
-- `js/scene.js`: the 3D devices, what their screens show, and where they sit on each page (`LAYOUT`)
+- `index.html`: page text, contact details in the footer
+- `js/content.js`: the four sample projects
+- `img/`: project pictures. Upright ones are 4:5, wide ones end in `-w` and are 8:5
+- `js/app.js`: services, loader, page routing, scroll effects and form
 - `css/site.css`: colours and type (top of file)
 
-The email also appears in the footer of `index.html`. It and the phone number are placeholders.
+The email, phone number and projects are placeholders.
 
-Three.js 0.160 (MIT), Mona Sans and JetBrains Mono (SIL Open Font License) are included locally.
+Mona Sans (SIL Open Font License) is included locally.

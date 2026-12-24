@@ -3,155 +3,131 @@
 <head>
 <meta charset="utf-8">
 <title>True Urban software house</title>
-<meta name="claude:search" content="A multi-page website for a software house, with home, services, work, case study, about and contact pages. A 3D scene of laptops, phones, code and cursors runs behind the pages, and a sample product goes from research to live as you scroll. Bright blue agency or studio portfolio site with an animated loader and a project enquiry form.">
+<meta name="claude:search" content="A multi-page website for a software house or digital product studio, with home, services, work, case study, about and contact pages. Smooth scrolling between overlapping rounded sheets, a turning project carousel, project folders that fan open, a process rope that draws as you scroll, a swinging name pass and a dotted wordmark footer. Agency portfolio site with an animated loader and a project enquiry form.">
 <meta name="description" content="True Urban designs, builds and runs web platforms, mobile apps and AI products.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1f1fe8">
+<meta name="theme-color" content="#0b0b24">
 <link rel="preload" href="fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 </head>
-<body data-ground="blue">
-<div id="load" class="first" role="status"><div class="cells" aria-hidden="true"></div><div class="center"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="a" d="M0 0h32v7H0z"/><path class="b" d="M12.5 7h7v13h-7z"/><path class="c" d="M0 11h7v14h18V11h7v21H0z"/></svg><p id="loadname">Loading</p><div class="track" aria-hidden="true"><i id="loadbar"></i></div></div></div>
+<body class="loading">
+<div id="load" class="on" role="status"><div class="cols" aria-hidden="true"></div><div class="center"><div class="fillmark" aria-hidden="true"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M0 0h32v7H0z"/><path d="M12.5 7h7v13h-7z"/><path d="M0 11h7v14h18V11h7v21H0z"/></svg><div class="up"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M0 0h32v7H0z"/><path d="M12.5 7h7v13h-7z"/><path d="M0 11h7v14h18V11h7v21H0z"/></svg></div></div><p id="loadname">True Urban</p></div></div>
 <a class="skip" href="#home" id="skip">Skip to content</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="screen"><rect width="300" height="630" rx="42"/></clipPath></svg>
-<canvas id="scene" aria-hidden="true"></canvas>
+<div id="cur" aria-hidden="true"><span></span></div>
 
-<header id="top"><div class="bar">
-  <a class="logo" href="#home"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path class="a" d="M0 0h32v7H0z"/><path class="b" d="M12.5 7h7v13h-7z"/><path class="c" d="M0 11h7v14h18V11h7v21H0z"/></svg>True Urban</a>
-  <nav class="main" id="nav" aria-label="Main"><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-  <a class="btn" href="#contact">Start a project</a>
+<header id="top">
+  <a class="logo" href="#home" aria-label="True Urban home"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M0 0h32v7H0z"/><path d="M12.5 7h7v13h-7z"/><path d="M0 11h7v14h18V11h7v21H0z"/></svg><span>True Urban</span></a>
+  <nav id="nav" aria-label="Main"><i class="pill" aria-hidden="true"></i><a href="#services"><span data-t="Services">Services</span></a><a href="#work"><span data-t="Work">Work</span></a><a href="#about"><span data-t="About">About</span></a><a href="#contact"><span data-t="Contact">Contact</span></a></nav>
+  <a class="btn hot" href="#contact"><span>Start a project</span><i><svg class="ar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg></i></a>
   <button class="menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
-</div></header>
+</header>
 
 <main id="main" tabindex="-1">
 
 <div data-page="home" data-title="True Urban software house">
-  <section class="open hero"><div>
-    <h1>We build web platforms, mobile apps and AI products</h1>
-    <p class="lead late">True Urban is a software house. One team designs it, writes the code, ships it and keeps it running.</p>
-    <div class="row late"><a class="btn" href="#contact">Start a project</a><a class="btn line" href="#work">See our work</a></div>
-  </div></section>
-
-  <section class="tiles" aria-label="What we build">
-    <a class="tile web" href="#services"><div><h2>Web platforms</h2><p>Customer portals, online stores and the internal tools your business runs on.</p></div>
-      <div class="browser" aria-hidden="true"><div class="chrome"><i></i><i></i><i></i><span>orders.yourcompany.com</span></div><div class="grid"><b></b><b></b><b></b><div class="bars"><i style="--h:46%"></i><i style="--h:64%"></i><i style="--h:52%"></i><i style="--h:88%"></i><i style="--h:70%"></i><i style="--h:96%"></i></div><div class="rows"><i></i><i></i><i></i><i></i></div></div></div></a>
-    <a class="tile mob" href="#services"><div><h2>Mobile apps</h2><p>Native iPhone and Android apps that stay quick on old phones and poor signal.</p></div>
-      <div class="handset" aria-hidden="true"><div class="notes"><p><b>Driver nearby</b>Two stops away</p><p><b>Payment received</b>Invoice 2041</p><p><b>New booking</b>Friday, 9:30</p></div></div></a>
-    <a class="tile ai" href="#services"><div><h2>AI products</h2><p>Assistants and automation that work from your own data and show their sources.</p></div>
-      <div class="talk" aria-hidden="true"><p class="me">Which invoices are overdue?</p><p class="bot">Three are past due. The oldest is 12 days late.</p><p class="src"><span>From invoices.csv</span><b>Draft reminders</b></p></div></a>
-    <a class="tile dat" href="#services"><div><h2>Data and integrations</h2><p>The systems you already use, talking to each other, with numbers everyone trusts.</p></div>
-      <svg class="flow" viewBox="0 0 640 260" aria-hidden="true"><g fill="none" stroke="#0a0a3c" stroke-width="3"><path id="f1" d="M120 50C240 50 230 130 320 130"/><path id="f2" d="M120 130H320"/><path id="f3" d="M120 210C240 210 230 130 320 130"/><path id="f4" d="M320 130C420 130 410 70 510 70"/><path id="f5" d="M320 130C420 130 410 190 510 190"/></g><g class="pulse" fill="#ff6b45"><circle r="8"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></circle><circle r="8"><animateMotion dur="1.9s" repeatCount="indefinite"><mpath href="#f2"/></animateMotion></circle><circle r="8"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#f3"/></animateMotion></circle><circle r="8"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#f4"/></animateMotion></circle><circle r="8"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#f5"/></animateMotion></circle></g><g font-family="Mona Sans,sans-serif" font-size="19" font-weight="620" text-anchor="middle"><g fill="#fff"><rect y="26" width="130" height="48" rx="8"/><rect y="106" width="130" height="48" rx="8"/><rect y="186" width="130" height="48" rx="8"/></g><rect x="262" y="84" width="118" height="92" rx="12" fill="#0a0a3c"/><g fill="#1f1fe8"><rect x="500" y="46" width="140" height="48" rx="8"/><rect x="500" y="166" width="140" height="48" rx="8"/></g><g fill="#0a0a3c"><text x="65" y="57">Store</text><text x="65" y="137">Accounts</text><text x="65" y="217">Warehouse</text></g><g fill="#fff"><text x="321" y="137">One API</text><text x="570" y="77">Reports</text><text x="570" y="197">Apps</text></g></g></svg></a>
-    <a class="tile ops" href="#services"><div><h2>Cloud and support</h2><p>Every change is built, tested and released the same way, then watched around the clock.</p></div>
-      <ol class="pipe" aria-hidden="true"><li>Build</li><li>Test</li><li>Review</li><li>Release</li><li>Monitor</li></ol></a>
+  <section class="sheet paper hero">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <h1 aria-label="We build web platforms, mobile apps and AI products"><span class="ln1" aria-hidden="true"><b>We build</b></span><span class="type" aria-hidden="true" data-type="web platforms|mobile apps|AI products|online stores|internal tools"></span></h1>
+    <div class="arc" id="arc" role="group" aria-label="Recent projects, drag to turn"></div>
+    <div class="under late"><p>True Urban is a software house. One team designs it, writes the code, ships it and keeps it running.</p><div class="row"><a class="btn " href="#contact"><span>Start a project</span><i><svg class="ar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg></i></a><a class="plain" href="#work">See our work</a></div></div>
   </section>
 
-  <section class="open" id="build">
-    <article class="step"><div><p class="n">Step 1</p><h2>Find the real problem</h2><p>We talk to the people who will use the software, map how the work happens today, and agree what is worth building first.</p></div></article>
-    <article class="step"><div><p class="n">Step 2</p><h2>Prototype it</h2><p>You click through the product before we write the code. You also get a technical plan, a fixed scope and a price.</p></div></article>
-    <article class="step"><div><p class="n">Step 3</p><h2>Write the code</h2><p>Working software lands on a private link every two weeks. It is tested and reviewed, and it lives in your own repository from day one.</p></div></article>
-    <article class="step"><div><p class="n">Step 4</p><h2>Ship and improve</h2><p>We launch in stages, move your data and train your team. Then we monitor, fix and release for as long as you need us.</p></div></article>
+  <section class="sheet ink" id="do">
+    <p class="say" data-fill>Most software goes wrong in the gaps between the brief, the design, the code and the launch. So we put one team across all of it, and they stay after launch day.</p>
+    <div class="rows" id="rows"></div>
+    <div class="peek" id="peek" aria-hidden="true"><div></div></div>
   </section>
 
-  <section class="panel"><div class="wrap">
-    <div class="head"><h2>Recent work</h2><div class="arrows"><button id="prev" aria-label="Previous project"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11H3M10 4l-7 7 7 7"/></svg></button><button id="next" aria-label="Next project"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 11h17M12 4l7 7-7 7"/></svg></button></div></div>
-    <ul class="reel" id="reel" tabindex="0" aria-label="Projects"></ul>
-    <p class="note">These four are sample projects, drawn to show how your own work will look.</p>
-  </div></section>
+  <section class="sheet paper" id="recent">
+    <div class="headline"><h2 data-split>Open a folder, see the work</h2><p>These four are sample projects, made to show how your own work will look.</p></div>
+    <div class="folders" id="folders"></div>
+  </section>
 
-  <section class="open window"><div><h2>Tell us what you want to build</h2><a class="btn" href="#contact">Start a project</a></div></section>
+  <section class="sheet blue" id="how">
+    <h2 data-split>From first call to live product</h2>
+    <div class="route"><svg class="rope" aria-hidden="true"><path/></svg><ol><li class="stop"><svg class="vis" viewBox="0 0 300 190" aria-hidden="true"><g font-family="Mona Sans,sans-serif" font-weight="600" font-size="15" fill="#0b0b24"><g class="v v1"><rect x="10" y="26" width="110" height="96" fill="#ffd24a"/><text x="24" y="58">Orders by</text><text x="24" y="78">phone</text></g><g class="v v2"><rect x="96" y="60" width="110" height="96" fill="#ff6b45"/><text x="110" y="92">No stock</text><text x="110" y="112">count</text></g><g class="v v3"><rect x="176" y="18" width="110" height="96" fill="#fff"/><text x="190" y="50">Driver calls</text><text x="190" y="70">at 6 am</text></g></g></svg><div><h3>Find the real problem</h3><p>We talk to the people who will use the software, map how the work happens today, and agree what is worth building first.</p></div></li><li class="stop"><svg class="vis" viewBox="0 0 300 190" aria-hidden="true"><rect x="10" y="10" width="280" height="170" rx="10" fill="#fff"/><g fill="none" stroke="#8a8fdc" stroke-width="2"><path class="ln" pathLength="1" d="M24 26h54v138H24z"/><path class="ln" pathLength="1" d="M92 26h84v50H92z"/><path class="ln" pathLength="1" d="M190 26h86v50h-86z"/><path class="ln" pathLength="1" d="M92 90h184v74H92z"/></g><g class="v v3"><path d="M214 116l8 34 9-13 15-3z" fill="#ff6b45"/></g></svg><div><h3>Prototype it</h3><p>You click through the product before we write the code. You also get a technical plan, a fixed scope and a price.</p></div></li><li class="stop"><svg class="vis" viewBox="0 0 300 190" aria-hidden="true"><rect x="10" y="10" width="280" height="170" rx="10" fill="#0b0b24"/><g stroke-width="8" stroke-linecap="round"><path class="ln" pathLength="1" stroke="#ff6b45" d="M32 44h50"/><path class="ln" pathLength="1" stroke="#b3b8ff" d="M96 44h120"/><path class="ln" pathLength="1" stroke="#fff" d="M50 72h150"/><path class="ln" pathLength="1" stroke="#ffd24a" d="M50 100h70"/><path class="ln" pathLength="1" stroke="#fff" d="M134 100h96"/><path class="ln" pathLength="1" stroke="#b3b8ff" d="M32 128h40"/><path class="ln" pathLength="1" stroke="#5fe3b5" d="M32 156h110"/></g></svg><div><h3>Write the code</h3><p>Working software lands on a private link every two weeks. It is tested, reviewed, and in your own repository from day one.</p></div></li><li class="stop"><svg class="vis" viewBox="0 0 300 190" aria-hidden="true"><rect x="10" y="10" width="280" height="170" rx="10" fill="#fff"/><g font-family="Mona Sans,sans-serif" font-weight="600" font-size="15" fill="#0b0b24"><text x="70" y="52">214 tests passed</text><circle cx="42" cy="47" r="11" fill="#e2e4f7"/><g class="v v1"><circle cx="42" cy="47" r="11" fill="#17a673"/><path d="M37 47l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.5"/></g><text x="70" y="88">Security scan clear</text><circle cx="42" cy="83" r="11" fill="#e2e4f7"/><g class="v v2"><circle cx="42" cy="83" r="11" fill="#17a673"/><path d="M37 83l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.5"/></g><text x="70" y="124">Data moved over</text><circle cx="42" cy="119" r="11" fill="#e2e4f7"/><g class="v v3"><circle cx="42" cy="119" r="11" fill="#17a673"/><path d="M37 119l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.5"/></g><text x="70" y="160">Live</text><circle cx="42" cy="155" r="11" fill="#e2e4f7"/><g class="v v4"><circle cx="42" cy="155" r="11" fill="#17a673"/><path d="M37 155l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.5"/></g></g></svg><div><h3>Ship and improve</h3><p>We launch in stages, move your data and train your team. Then we monitor, fix and release for as long as you need us.</p></div></li></ol></div>
+  </section>
+
+  <section class="sheet paper team">
+    <svg class="rope still" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M720 -20C700 120 380 170 330 70C290 -20 470 -30 500 60C540 190 900 150 1080 118C1240 92 1360 110 1470 60"/></svg>
+    <div class="hello"><h2 data-split>You are on the team too</h2><p>You get the same access we have: the code, the board and the chat. If something will be late or cost more, you hear it the day we know.</p><div class="row"><a class="btn " href="#about"><span>Meet the team</span><i><svg class="ar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg></i></a></div></div>
+    <div class="hang " data-hang><svg class="strap" aria-hidden="true"><path/></svg><div class="pass" id="pass1"><b class="slot"></b><div class="ptop"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M0 0h32v7H0z"/><path d="M12.5 7h7v13h-7z"/><path d="M0 11h7v14h18V11h7v21H0z"/></svg><span>True Urban</span></div><canvas class="face" width="520" height="440" aria-hidden="true"></canvas><p class="who">Your name</p><p class="role">Project team</p><div class="needs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+  </section>
+  <section class="sheet paper closing" data-close></section>
 </div>
 
 <div data-page="services" data-title="Services at True Urban" hidden>
-  <section class="open hero"><div>
-    <h1>The whole stack, from first sketch to live servers</h1>
-    <p class="lead late">Five services that fit together. Hire us for one layer or hand us the lot.</p>
+  <section class="sheet paper opener"><canvas class="field" aria-hidden="true"></canvas><h1 data-split>One team for the whole product</h1><p class="late">Five services that fit together. Hire us for one of them, or hand us the lot.</p></section>
+  <div id="cards" class="flat"></div>
+  <section class="sheet paper ways"><h2 data-split>Three ways to work with us</h2>
+    <ul>
+      <li><h3>Fixed project</h3><p>A defined product with an agreed scope, price and launch date. We carry the risk of the estimate.</p><p class="best">Best for a new product or a replacement system</p></li>
+      <li><h3>Joined team</h3><p>Our engineers and designers work inside your team, in your tools and your meetings, month by month.</p><p class="best">Best for a roadmap bigger than your headcount</p></li>
+      <li><h3>Support plan</h3><p>We take over software that already exists, ours or someone else's, and keep it secure, fast and improving.</p><p class="best">Best for a system nobody wants to touch</p></li>
+    </ul></section>
+  <section class="sheet ink"><h2 data-split>What we build with</h2><p class="say wide" data-fill>TypeScript / React / Next.js / Vue / Swift / Kotlin / React Native / Flutter / Node.js / Go / Python / .NET / PostgreSQL / Snowflake / PyTorch / AWS / Azure / Google Cloud / Kubernetes / Terraform</p></section>
+  <section class="sheet paper faq"><h2 data-split>Before you ask</h2><div>
+      <details name="faq" open><summary>Who owns the code?</summary><p>You do, from the first commit. It lives in your repository, and you can take it to another team at any point.</p></details>
+      <details name="faq"><summary>Can you work with our existing system?</summary><p>Yes. Most projects start with software that is already running. We replace it in sections, so the business never has to stop for a rewrite.</p></details>
+      <details name="faq"><summary>What does a project cost?</summary><p>It depends on what you need. Fill in the project form and we'll reply with a range before we ask for a meeting.</p></details>
+      <details name="faq"><summary>How do you handle AI and our private data?</summary><p>We agree what a model may see before we build. Your data stays in your cloud account, and every AI feature has a test set and a way for a person to overrule it.</p></details>
   </div></section>
-  <section class="open" id="layers"></section>
-  <section class="panel"><div class="wrap">
-    <h2>Three ways to work with us</h2>
-    <ul class="three">
-      <li><h3>Fixed project</h3><p>A defined product with an agreed scope, price and launch date. We carry the risk of the estimate.</p><p>Best for a new product or a replacement system</p></li>
-      <li><h3>Joined team</h3><p>Our engineers and designers work inside your team, in your tools and your meetings, month by month.</p><p>Best for a roadmap that is bigger than your headcount</p></li>
-      <li><h3>Support plan</h3><p>We take over software that already exists, ours or someone else's, and keep it secure, fast and improving.</p><p>Best for a system nobody wants to touch</p></li>
-    </ul>
-    <div class="stack"><h2>What we build with</h2><dl>
-      <dt>Web</dt><dd>TypeScript, React, Next.js, Vue</dd><dt>Mobile</dt><dd>Swift, Kotlin, React Native, Flutter</dd><dt>Backend</dt><dd>Node.js, Go, Python, .NET</dd><dt>Data and AI</dt><dd>PostgreSQL, Snowflake, PyTorch, hosted language models</dd><dt>Cloud</dt><dd>AWS, Azure, Google Cloud, Kubernetes, Terraform</dd></dl></div>
-    <div class="stack"><h2>Before you ask</h2><div>
-      <details open><summary>Who owns the code?</summary><p>You do, from the first commit. It lives in your repository, and you can take it to another team at any point.</p></details>
-      <details><summary>Can you work with our existing system?</summary><p>Yes. Most projects start with software that is already running. We replace it in sections, so the business never has to stop for a rewrite.</p></details>
-      <details><summary>What does a project cost?</summary><p>It depends on what you need. Fill in the project form and we'll reply with a range before we ask for a meeting.</p></details>
-      <details><summary>How do you handle AI and our private data?</summary><p>We agree what a model may see before we build. Your data stays in your cloud account, and every AI feature has a test set and a way for a person to overrule it.</p></details>
-    </div></div>
-  </div></section>
-  <section class="open window"><div><h2>Which part do you need first?</h2><a class="btn" href="#contact">Start a project</a></div></section>
+  <section class="sheet paper closing" data-close></section>
 </div>
 
 <div data-page="work" data-title="Work by True Urban" hidden>
-  <section class="open hero"><div>
-    <h1>Software people open every day</h1>
-    <p class="lead late">A port, a kitchen, a night train and a clinic. Four products, each designed around the place it is used.</p>
-  </div></section>
-  <section id="bands"></section>
-  <section class="open window"><div><h2>Your product could be next</h2><a class="btn" href="#contact">Start a project</a></div></section>
+  <section class="sheet paper opener"><canvas class="field" aria-hidden="true"></canvas><h1 data-split>Software people open every day</h1><p class="late">A port, a kitchen, a night train and a clinic. Four sample products, each designed around the place it is used.</p></section>
+  <section class="sheet ink"><div class="wall" id="wall"></div></section>
+  <section class="sheet paper closing" data-close></section>
 </div>
 
 <div data-page="case" hidden></div>
 
 <div data-page="about" data-title="About True Urban" hidden>
-  <section class="open hero"><div>
-    <h1>Designers and engineers on the same file</h1>
-    <p class="lead late">We work as one team, with you in it. No handovers, no account managers in the middle.</p>
-  </div></section>
-  <section class="panel"><div class="wrap">
-    <p class="big">Most software goes wrong in the gaps: between the brief and the design, the design and the code, the launch and the day after. So we don't have gaps. The people who plan your product also build it and answer when it breaks.</p>
-    <div class="pairs">
-      <div><h3>The people you meet do the work</h3><p>Nobody sells you a senior team and sends a junior one. Whoever is in the first meeting is on the project.</p></div>
-      <div><h3>Bad news travels first</h3><p>If something will be late or cost more, you hear it the day we know, along with what we suggest doing about it.</p></div>
-      <div><h3>Working software, not status reports</h3><p>You judge progress by using the product. Every two weeks there is something new to click.</p></div>
-      <div><h3>Easy to leave</h3><p>Tests, documentation and tidy code are part of the price. Another team could take over without calling us.</p></div>
-    </div>
-  </div></section>
-  <section class="panel crew"><div class="wrap">
-    <h2>Who is on your project, and when</h2><p class="lead">A typical project. The team changes shape as the work does, and the project lead never changes.</p>
-    <div class="gantt" id="gantt"></div><div class="key"><span>Full time</span><span>Part time</span></div>
-  </div></section>
-  <section class="open window"><div><h2>Meet the people who would build it</h2><a class="btn" href="#contact">Start a project</a></div></section>
+  <section class="sheet paper opener"><canvas class="field" aria-hidden="true"></canvas><h1 data-split>Designers and engineers at one desk</h1><p class="late">We work as one team, with you in it. No handovers, no account managers in the middle.</p></section>
+  <section class="sheet blue"><p class="say" data-fill>The people who plan your product also build it, and they are the ones who answer when it breaks. That is the whole idea.</p></section>
+  <section class="sheet paper beliefs"><h2 data-split>How we behave</h2><ul>
+      <li><h3>The people you meet do the work</h3><p>Nobody sells you a senior team and sends a junior one. Whoever is in the first meeting is on the project.</p></li>
+      <li><h3>Bad news travels first</h3><p>If something will be late or cost more, you hear it the day we know, along with what we suggest doing about it.</p></li>
+      <li><h3>Working software, not status reports</h3><p>You judge progress by using the product. Every two weeks there is something new to click.</p></li>
+      <li><h3>Easy to leave</h3><p>Tests, documentation and tidy code are part of the price. Another team could take over without calling us.</p></li>
+  </ul></section>
+  <section class="sheet ink crew"><div class="headline"><h2 data-split>Who is on your project, and when</h2><p>A typical project. The team changes shape as the work does, and the project lead never changes.</p></div><div class="gantt" id="gantt" data-in></div><div class="key"><span>Full time</span><span>Part time</span></div></section>
+  <section class="sheet paper closing" data-close></section>
 </div>
 
 <div data-page="contact" data-title="Start a project with True Urban" hidden>
-  <section class="open brief">
+  <section class="sheet paper brief">
     <form id="form" novalidate>
-      <h1>Start a project</h1>
-      <p class="lead">Pick what you need and watch the stack come together.</p>
+      <h1 data-split>Start a project</h1>
+      <p class="lead">Tell us what you need. Your project pass fills in as you go.</p>
       <fieldset><legend>What do you need?</legend><div class="chips" id="needs"></div></fieldset>
       <fieldset><legend>Where are you now?</legend><div class="chips" id="stage"></div></fieldset>
       <fieldset><legend>When should it be live?</legend><div class="chips" id="when"></div></fieldset>
       <div class="two"><div class="fld"><label class="f" for="name">Your name</label><input type="text" id="name" autocomplete="name"></div><div class="fld"><label class="f" for="email">Work email</label><input type="email" id="email" autocomplete="email"></div></div>
       <div class="fld"><label class="f" for="message">What should the software do?</label><textarea id="message"></textarea></div>
       <div class="trap" aria-hidden="true"><label for="site">Leave this empty</label><input type="text" id="site" tabindex="-1" autocomplete="off"></div>
-      <button class="btn dark" type="submit" id="send">Send project details</button>
+      <button class="btn" type="submit" id="send">Send project details</button>
       <p class="err" id="err" role="alert"></p>
-      <div id="result" hidden><h2 id="ready" tabindex="-1"></h2><p id="readytext"></p><div id="fallback"><div class="out" id="out"></div><div class="row"><button class="btn dark" type="button" id="copy">Copy details</button><a class="btn line" id="mail" href="#contact">Open in email</a></div></div></div>
+      <div id="result" hidden><h2 id="ready" tabindex="-1"></h2><p id="readytext"></p><div id="fallback"><div class="out" id="out"></div><div class="row"><button class="btn" type="button" id="copy">Copy details</button><a class="btn line" id="mail" href="#contact">Open in email</a></div></div></div>
     </form>
-    <div class="side"><p id="status" aria-live="polite"></p></div>
+    <div class="side"><p id="status" aria-live="polite" class="vh"></p><div class="hang tall" data-hang><svg class="strap" aria-hidden="true"><path/></svg><div class="pass" id="pass2"><b class="slot"></b><div class="ptop"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M0 0h32v7H0z"/><path d="M12.5 7h7v13h-7z"/><path d="M0 11h7v14h18V11h7v21H0z"/></svg><span>True Urban</span></div><canvas class="face" width="520" height="440" aria-hidden="true"></canvas><p class="who">Your name</p><p class="role">Project team</p><div class="needs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
   </section>
 </div>
 </main>
 
-<footer>
-  <div class="cols">
-    <div><h3>True Urban</h3><p style="max-width:22em">A software house for web platforms, mobile apps and AI products.</p></div>
+<footer id="foot">
+  <div class="fcols">
+    <div><p class="fsay">A software house for web platforms, mobile apps and AI products.</p><a class="btn hot" href="#contact"><span>Start a project</span><i><svg class="ar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg></i></a></div>
     <div><h3>Pages</h3><ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
     <div><h3>Projects</h3><ul id="footwork"></ul></div>
     <div><h3>Talk to us</h3><ul><li><a href="mailto:hello@trueurban.example">hello@trueurban.example</a></li><li><a href="tel:+15550100142">+1 555 010 0142</a></li></ul></div>
   </div>
-  <p class="mega" aria-hidden="true">True Urban</p>
+  <canvas id="dots" role="img" aria-label="True Urban"></canvas>
 </footer>
 
 <script src="js/config.js"></script>
-<script src="js/three.min.js"></script>
 <script src="js/content.js"></script>
-<script src="js/scene.js"></script>
 <script src="js/app.js"></script>
 <!-- Keeps half-typed form answers when a hosted copy of the page updates -->
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
