@@ -170,7 +170,7 @@
     pick: () => { const o = {}; let n = state.on.filter(Boolean).length, q = 0; state.on.forEach((v, i) => { if (v) { o['layer' + i] = [3.35, ((n - 1) / 2 - q) * Math.min(1.2, 4.6 / n) + .25, 0, -.98, 0, .6, .82]; q++; } }); return o; },
     boards: () => { const o = {}; for (let i = 0; i < 4; i++) o['work' + i] = [1.35 + i * 1.12, -1.2 + i * .92, 1.7 - i * 1.4, .06, -.46, .02, .82]; return o; },
     boardsOut: () => { const o = {}; for (let i = 0; i < 4; i++) o['work' + i] = [1.5 + (i % 2) * 3, i < 2 ? 1.35 : -1.2, -.6, .05, -.32, .02, .68]; return o; },
-    people: () => { const t = clock, o = { laptop: [2.75, -1.6, -.3, .14, -.24, .02, .97] }; [[.1, 2.4], [2.95, 2.6], [.2, -.9], [3.3, -.8], [2.3, .75]].forEach(([a, b], i) => o['cursor' + i] = [a + Math.sin(t * .5 + i * 2) * .42, b + Math.cos(t * .42 + i * 1.6) * .34, 1.5, .08, -.12, .05, .72]); return o; },
+    people: () => { const t = clock, o = { laptop: [2.75, -1.6, -.3, .14, -.24, .02, .97] }; [[.1, 2.4], [2.95, 2.6], [.2, -.9], [3.3, -.8], [2.3, .75]].forEach(([a, b], i) => o['cursor' + i] = [a + Math.sin(t * .5 + i * 2) * .42, b + Math.cos(t * .42 + i * 1.6) * .34, i === 3 ? 2.7 : 1.7, .08, -.12, .05, i === 3 ? .66 : .72]); return o; },
     none: () => ({})
   };
 
